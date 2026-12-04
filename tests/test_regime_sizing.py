@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from scripts.regime_sizing import FlowGate, GateConfig, SizingEngine
 from scripts.research_quote_sizing import tapered_quotes
+from scripts.regime_scenarios import make_feed
 from yubi_mm.engine import Engine
 from yubi_mm.model import Config, Event, SCENARIOS
 from yubi_mm.scenarios import generate
@@ -165,6 +166,62 @@ class SizingEngineTests(unittest.TestCase):
     def test_unknown_research_policy_is_rejected(self):
         with self.assertRaises(ValueError):
             SizingEngine('future_scenario_label')
+
+
+class RandomizedSweepDevelopmentTests(unittest.TestCase):
+    # Development-only seeds; never inspect final evaluation seeds here.
+    SEEDS = range(900, 912)
+
+    def test_development_feeds_and_labels_are_reproducible_and_valid(self):
+        event_fields = {'ts', 'seq', 'kind', 'bid', 'ask', 'price', 'qty', 'side', 'source_ts'}
+        for seed in self.SEEDS:
+            with self.subTest(seed=seed):
+                feed, labels = make_feed(seed, 'randomized_sweep')
+                repeat_feed, repeat_labels = make_feed(seed, 'randomized_sweep')
+                self.assertEqual(feed, repeat_feed)
+                self.assertEqual(labels, repeat_labels)
+                self.assertEqual(len(feed), 900)
+                self.assertEqual(len({event.seq for event in feed}), len(feed))
+                for event in feed:
+                    event.validate()
+                    self.assertEqual(set(vars(event)), event_fields)
+                    self.assertFalse({'onset_step', 'duration_steps', 'direction'} & set(vars(event)))
+
+    def test_frozen_ranges_and_varied_regime_controls_across_development_seeds(self):
+        onsets, durations, directions = set(), set(), set()
+        for seed in self.SEEDS:
+            _, labels = make_feed(seed, 'randomized_sweep')
+            self.assertGreaterEqual(labels['onset_step'], 30)
+            self.assertLessEqual(labels['onset_step'], 80)
+            self.assertGreaterEqual(labels['duration_steps'], 35)
+            self.assertLessEqual(labels['duration_steps'], 90)
+            self.assertIn(labels['direction'], (-1, 1))
+            onsets.add(labels['onset_step'])
+            durations.add(labels['duration_steps'])
+            directions.add(labels['direction'])
+        self.assertGreater(len(onsets), 1)
+        self.assertGreater(len(durations), 1)
+        self.assertEqual(directions, {-1, 1})
+
+    def test_active_prints_match_evaluator_labels_and_frozen_quantity_ranges(self):
+        for seed in self.SEEDS:
+            with self.subTest(seed=seed):
+                feed, labels = make_feed(seed, 'randomized_sweep')
+                active_trades = 0
+                for event in feed:
+                    if event.kind != 'trade':
+                        continue
+                    step = event.ts // 5
+                    active = labels['onset_step'] <= step < labels['onset_step'] + labels['duration_steps']
+                    if active:
+                        active_trades += 1
+                        self.assertEqual(event.side, labels['direction'])
+                        self.assertGreaterEqual(event.qty, 10)
+                        self.assertLessEqual(event.qty, 20)
+                    else:
+                        self.assertGreaterEqual(event.qty, 1)
+                        self.assertLessEqual(event.qty, 9)
+                self.assertEqual(active_trades, labels['duration_steps'])
 
 
 if __name__ == '__main__':
