@@ -1,8 +1,11 @@
 # Problem 3 — Adversarial Market-Making Agent
 
-Candidate: Vivek Vattem · Roll number: 23BCE0941
-Institution: VIT Vellore · Repository: https://github.com/vivekvattem/yubi-challenge-market-maker
-Submitted SHA: authoritative full frozen SHA in the coordinator message; this tracked report cannot embed its own containing commit hash. Official PDF/template was unavailable; section order follows the supplied instructions and needs verification.
+Candidate Name: Vivek Vattem
+Institution & Roll Identifier: VIT Vellore | 23BCE0941
+GitHub Repository Link: https://github.com/vivekvattem/yubi-challenge-market-maker
+Target Commit Hash: 88fcff7421da062d6a0815430f260250f2f5fb69
+
+The target hash identifies the verified implementation. The coordinator message identifies the exact review snapshot containing this report.
 
 ## 1. Problem Definition
 
@@ -10,7 +13,7 @@ Quote both sides of a synthetic market while controlling inventory, stale exposu
 
 ## 2. Solution Approach with usecase
 
-Replay identical feeds through fixed-spread, inventory-skew, toxicity and experimental GJR-GARCH policies. The use case is reproducible adversarial strategy comparison. Inventory shifts reservation price; rolling absolute mid changes and directional trade-volume imbalance widen exposed quotes and reduce size. Features use only observations already processed. Hand-selected defaults are frozen; development seeds 1–2, held-out seeds 100–107 and independent stress seeds 200–203 remain separate. GJR adapts earlier VCFA/Veyra variance recursion with fixed tick-scale coefficients, causal warmup and gap resets; no per-event fitting or runtime LLM is involved.
+Run `make run` to execute the tests and sample. Run `make evaluate` to compare strategies on paired scenarios. Replay identical feeds through fixed-spread, inventory-skew, toxicity and experimental GJR-GARCH policies. The use case is reproducible adversarial strategy comparison. Reservation price equals midpoint minus inventory times the configured skew; rolling absolute mid changes and directional trade-volume imbalance widen exposed quotes and reduce size. Features use only observations already processed. Hand-selected defaults are frozen; development seeds 1–2, held-out seeds 100–107 and independent stress seeds 200–203 remain separate. GJR adapts earlier VCFA/Veyra variance recursion with fixed tick-scale coefficients, causal warmup and gap resets; no per-event fitting or runtime LLM is involved.
 
 ## 3. User Interface Design wherever applicable
 
@@ -18,7 +21,7 @@ Replay identical feeds through fixed-spread, inventory-skew, toxicity and experi
 
 ## 4. System Architecture & Technical Approach
 
-A local adapter feeds a deterministic heap ordered by timestamp, external-before-ack priority and stable sequence. A synchronous writer owns book, orders and ledger. Prices/lots are integers; cash uses 1/10000 tick subunits with upward per-fill fee rounding. Pending/live/canceling orders reserve risk. Conservative strict trade-through fills consume assumed queue-ahead volume and share remaining aggressor quantity. No fills are inferred merely from touches. Acknowledgment rejects stale or newly marketable passive quotes. Official adapter compatibility awaits real sample-message contract tests.
+The dependency-free Python implementation uses a local adapter and a deterministic min-heap ordered by timestamp, external-before-ack priority and stable sequence. A synchronous writer owns book, orders and ledger. Prices/lots are integers; cash uses 1/10000 tick subunits with upward per-fill fee rounding. Pending/live/canceling orders reserve risk. Conservative strict trade-through fills consume assumed queue-ahead volume and share remaining aggressor quantity. No fills are inferred merely from touches. Acknowledgment rejects stale or newly marketable passive quotes. Official adapter compatibility awaits real sample-message contract tests.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
@@ -32,7 +35,7 @@ On macOS arm64/Python 3.14.6, informed/toxicity seed701 replay measures 900 exte
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-The measured 10× bottleneck is `assert_invariants`: historical order/fill scans, 5.212s own profile time. Proposed remediation is active-order indexing plus incremental reconciliation, retaining full audits in tests/periodic checks. The 10× workload takes roughly 118× wall time. Queue assumptions, simple flow/jumps, absent impact and coarse feature proxies limit conclusions. Docker digest is verified; daemon unavailable, so local cold build is unverified; GitHub Actions reports remote checks. Public repository access is confirmed; official rules, deadline and coordinator remain pending.
+The measured 10× bottleneck is `assert_invariants`: historical order/fill scans, 5.212s own profile time. Proposed remediation is active-order indexing plus incremental reconciliation, retaining full audits in tests/periodic checks. The 10× workload takes roughly 118× wall time. Queue assumptions, simple flow/jumps, absent impact and coarse feature proxies limit conclusions. The image is digest-pinned. GitHub Actions passed Python 3.11, Python 3.14, and Docker build and run. Public repository access is confirmed; official tournament interface and coordinator details remain pending.
 
 ## 8. AI Assistance Audit Log
 
