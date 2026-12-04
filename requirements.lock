@@ -1,0 +1,2 @@
+# Runtime and unittest runner use the Python standard library; zero third-party dependencies.
+# Optional packaging backend is pinned in pyproject.toml; make run needs no installation.

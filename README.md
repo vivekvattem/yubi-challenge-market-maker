@@ -1,0 +1,36 @@
+# Yubi Problem 3 — Adversarial Market-Making Agent
+
+A deterministic **synthetic research simulator**, with fixed-spread, inventory-skew and toxicity-aware policies. No live trading or official tournament compatibility. Profitability is measured, not assumed.
+
+From the repository root, with Python 3.11+ and Make:
+
+```sh
+make run
+```
+
+This requires no downloads or third-party runtime dependencies. It runs the regression suite and the versioned 100-step sample; JSON metrics are printed and saved to `artifacts/sample_result.json`. Python 3.14.6 was used for recorded evidence. Without Make: `PYTHONPATH=src python3 -m unittest discover -s tests -q` then `PYTHONPATH=src python3 -m yubi_mm.cli run --input data/sample/sample.jsonl`.
+
+```sh
+make test
+make evaluate  # 8 held-out seeds × 6 scenarios × 3 policies
+make bench     # separate 1× / 10× timing and cProfile; slower, optional
+PYTHONPATH=src python3 -m yubi_mm.cli run --scenario informed --policy inventory --seed 100
+PYTHONPATH=src python3 -m yubi_mm.cli evaluate --config configs/stress.json --output artifacts/custom-stress
+```
+
+`configs/default.json` freezes policy and exchange parameters. JSONL inputs use integer `ts`, unique `seq`, `kind` (book/trade/timer), `bid/ask` for books, `price/qty/side` for trades, and optional `source_ts`. `side=+1` on a trade means aggressor buy. Unknown fields, invalid books, negative/noninteger units and conflicting duplicate IDs fail deterministically. Exact duplicates are ignored. Whole batches validate before execution; incremental calls must start at or after the processed exchange clock. This is batch replay, not a streaming socket service.
+
+Market events update observed features → strategy proposes quotes → risk reserves pending/live/canceling exposure → exchange acknowledgments/trades update a single ledger → offline evaluation computes future markouts. Live adapters **must supply timers**, even during quiet feeds, for stale-quote suppression. Configuring timestamps in milliseconds is an adapter decision; the sample uses synthetic time units.
+
+Recorded `artifacts/heldout/evaluation.json` contains per-seed, per-scenario, per-side markouts and paired uncertainty; its sibling `summary.csv` is the summary. `artifacts/benchmark/benchmark.json` and `profile_10x.txt` document measured workload, machine, timing scope and bottleneck. Source/config hashes bind evidence to its implementation. Timing is machine-dependent. See [evaluation](docs/EVALUATION.md), [architecture](docs/ARCHITECTURE.md), [AI audit](docs/AI_AUDIT.md) and [submission checklist](docs/SUBMISSION_CHECKLIST.md).
+
+Container (Docker daemon required):
+
+```sh
+docker build -t yubi-mm .
+docker run --rm yubi-mm
+```
+
+The Docker base is pinned to a registry-verified Python image digest. Container execution was not verified because the local daemon was unavailable. No dependencies need network access during the container build beyond the base image pull.
+
+The official PDF, venue schemas, sample messages, fees, limits, deadline confirmation and coordinator details were not supplied. `adapter.py` supports only the documented local JSONL format. Official integration requires sample-message contract tests before any compatibility claim. Candidate and repository placeholders are in `SUBMISSION.md`; no remote publication or submission is performed.

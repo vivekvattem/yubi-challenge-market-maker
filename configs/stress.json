@@ -1,0 +1,13 @@
+{
+  "limit": 20,
+  "size": 3,
+  "half_spread": 2,
+  "skew": 1,
+  "ack_latency": 5,
+  "cancel_latency": 10,
+  "stale_after": 12,
+  "fee_bps": 3,
+  "queue_ahead": 5,
+  "feature_window": 20,
+  "toxicity_bound": 5
+}

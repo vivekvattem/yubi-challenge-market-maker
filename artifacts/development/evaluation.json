@@ -1,0 +1,2888 @@
+{
+  "metadata": {
+    "data": "synthetic; no official venue feed or adapter contract supplied",
+    "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.14.6",
+    "source_sha256": "5cf8ae135cbc89b428fe82507021e5cd89a3bc4ef86e22bd9f6f30929340bc45",
+    "timing_scope": "event heap pop, handlers, quote decisions, full invariant checks and equity recording; excludes input validation, initial heap loading, feature feed generation, evaluation and I/O",
+    "units": "prices/PnL/markouts in ticks; quantity in lots; timestamps/horizons in synthetic time units",
+    "markout_convention": "quantity-weighted side*(future_mid-fill_price), fee exclusive; first received accepted book snapshot at or after fill.ts+horizon; unavailable tail censored; gaps can extend effective horizon"
+  },
+  "config": {
+    "limit": 20,
+    "size": 3,
+    "half_spread": 2,
+    "skew": 1,
+    "ack_latency": 2,
+    "cancel_latency": 3,
+    "stale_after": 12,
+    "fee_bps": 1,
+    "queue_ahead": 2,
+    "feature_window": 20,
+    "toxicity_bound": 5
+  },
+  "config_sha256": "3acf4fe131bb8cbeb5df643784173789c8ee8b9d2b39587be0981ff0ec820349",
+  "seeds": [
+    1,
+    2
+  ],
+  "steps": 300,
+  "elapsed_seconds": 3.677601416944526,
+  "results": [
+    {
+      "scenario": "normal",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 662.5799,
+      "worst_drawdown_ticks": 60.0,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": 16,
+      "risk_breaches": 0,
+      "fills": 123,
+      "filled_qty": 304,
+      "submitted_qty": 999,
+      "fill_rate": 0.30430430430430433,
+      "fees_ticks": 30.4201,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.61875,
+          "observed_qty": 160,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.6624203821656052,
+          "observed_qty": 157,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 1.9574468085106382,
+          "observed_qty": 141,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 1.929078014184397,
+          "observed_qty": 141,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 66,
+          "filled_qty": 160
+        },
+        "sell": {
+          "fills": 57,
+          "filled_qty": 144
+        }
+      },
+      "processed_events": 1526,
+      "latency_p50_ns": 61250.5,
+      "latency_p95_ns": 154573.0,
+      "latency_p99_ns": 193739.0,
+      "processing_events_per_second": 13807.262272511782
+    },
+    {
+      "scenario": "normal",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": 171.2732,
+      "worst_drawdown_ticks": 31.6009,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 80,
+      "filled_qty": 217,
+      "submitted_qty": 1077,
+      "fill_rate": 0.20148560817084493,
+      "fees_ticks": 21.7268,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.6697247706422018,
+          "observed_qty": 109,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.6132075471698113,
+          "observed_qty": 106,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.9813084112149533,
+          "observed_qty": 107,
+          "censored_qty": 1
+        },
+        "sell_20": {
+          "mean_ticks": 1.0841121495327102,
+          "observed_qty": 107,
+          "censored_qty": 1
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 41,
+          "filled_qty": 109
+        },
+        "sell": {
+          "fills": 39,
+          "filled_qty": 108
+        }
+      },
+      "processed_events": 1582,
+      "latency_p50_ns": 59708.5,
+      "latency_p95_ns": 155747.9,
+      "latency_p99_ns": 190943.27000000014,
+      "processing_events_per_second": 14363.13396428771
+    },
+    {
+      "scenario": "normal",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 139.2756,
+      "worst_drawdown_ticks": 28.3006,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 76,
+      "filled_qty": 197,
+      "submitted_qty": 944,
+      "fill_rate": 0.2086864406779661,
+      "fees_ticks": 19.7244,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.7272727272727273,
+          "observed_qty": 99,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.5520833333333334,
+          "observed_qty": 96,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 1.2736842105263158,
+          "observed_qty": 95,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 1.4,
+          "observed_qty": 95,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 40,
+          "filled_qty": 99
+        },
+        "sell": {
+          "fills": 36,
+          "filled_qty": 98
+        }
+      },
+      "processed_events": 1609,
+      "latency_p50_ns": 61083.0,
+      "latency_p95_ns": 157049.59999999992,
+      "latency_p99_ns": 197662.28000000003,
+      "processing_events_per_second": 13964.730558465284
+    },
+    {
+      "scenario": "normal",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 677.5784,
+      "worst_drawdown_ticks": 141.8007,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -20,
+      "risk_breaches": 0,
+      "fills": 106,
+      "filled_qty": 266,
+      "submitted_qty": 903,
+      "fill_rate": 0.29457364341085274,
+      "fees_ticks": 26.4216,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.5447154471544715,
+          "observed_qty": 123,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.3739837398373984,
+          "observed_qty": 123,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.781021897810219,
+          "observed_qty": 137,
+          "censored_qty": 6
+        },
+        "sell_20": {
+          "mean_ticks": 1.664179104477612,
+          "observed_qty": 134,
+          "censored_qty": 9
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 51,
+          "filled_qty": 123
+        },
+        "sell": {
+          "fills": 55,
+          "filled_qty": 143
+        }
+      },
+      "processed_events": 1467,
+      "latency_p50_ns": 56958.0,
+      "latency_p95_ns": 137570.60000000003,
+      "latency_p99_ns": 182262.49999999985,
+      "processing_events_per_second": 15276.575208855098
+    },
+    {
+      "scenario": "normal",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": 162.3371,
+      "worst_drawdown_ticks": 24.5976,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -4,
+      "risk_breaches": 0,
+      "fills": 78,
+      "filled_qty": 208,
+      "submitted_qty": 1029,
+      "fill_rate": 0.2021379980563654,
+      "fees_ticks": 20.6629,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.6568627450980392,
+          "observed_qty": 102,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.6470588235294118,
+          "observed_qty": 102,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.7075471698113207,
+          "observed_qty": 106,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.6116504854368932,
+          "observed_qty": 103,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 39,
+          "filled_qty": 102
+        },
+        "sell": {
+          "fills": 39,
+          "filled_qty": 106
+        }
+      },
+      "processed_events": 1552,
+      "latency_p50_ns": 56250.0,
+      "latency_p95_ns": 145699.69999999998,
+      "latency_p99_ns": 186200.17,
+      "processing_events_per_second": 15304.448625534784
+    },
+    {
+      "scenario": "normal",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": 115.8265,
+      "worst_drawdown_ticks": 28.4841,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -5,
+      "risk_breaches": 0,
+      "fills": 67,
+      "filled_qty": 173,
+      "submitted_qty": 902,
+      "fill_rate": 0.1917960088691796,
+      "fees_ticks": 17.1735,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.3214285714285714,
+          "observed_qty": 84,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.2142857142857142,
+          "observed_qty": 84,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.37209302325581395,
+          "observed_qty": 86,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 0.18604651162790697,
+          "observed_qty": 86,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 32,
+          "filled_qty": 84
+        },
+        "sell": {
+          "fills": 35,
+          "filled_qty": 89
+        }
+      },
+      "processed_events": 1587,
+      "latency_p50_ns": 58958.0,
+      "latency_p95_ns": 153129.49999999997,
+      "latency_p99_ns": 199237.49999999945,
+      "processing_events_per_second": 14510.502861065199
+    },
+    {
+      "scenario": "informed",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 443.7721,
+      "worst_drawdown_ticks": 222.4998,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 107,
+      "filled_qty": 263,
+      "submitted_qty": 1044,
+      "fill_rate": 0.25191570881226055,
+      "fees_ticks": 26.2279,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.0075757575757576,
+          "observed_qty": 132,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.46511627906976744,
+          "observed_qty": 129,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.7938931297709924,
+          "observed_qty": 131,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.25190839694656486,
+          "observed_qty": 131,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 53,
+          "filled_qty": 132
+        },
+        "sell": {
+          "fills": 54,
+          "filled_qty": 131
+        }
+      },
+      "processed_events": 1570,
+      "latency_p50_ns": 60146.0,
+      "latency_p95_ns": 158494.05,
+      "latency_p99_ns": 208081.45999999996,
+      "processing_events_per_second": 14183.436992425493
+    },
+    {
+      "scenario": "informed",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": -61.964,
+      "worst_drawdown_ticks": 136.7699,
+      "peak_inventory_lots": 9,
+      "final_inventory_lots": -4,
+      "risk_breaches": 0,
+      "fills": 84,
+      "filled_qty": 220,
+      "submitted_qty": 1155,
+      "fill_rate": 0.19047619047619047,
+      "fees_ticks": 21.964,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.21296296296296297,
+          "observed_qty": 108,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.4095238095238095,
+          "observed_qty": 105,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.46788990825688076,
+          "observed_qty": 109,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": -0.3761467889908257,
+          "observed_qty": 109,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 42,
+          "filled_qty": 108
+        },
+        "sell": {
+          "fills": 42,
+          "filled_qty": 112
+        }
+      },
+      "processed_events": 1639,
+      "latency_p50_ns": 60125.0,
+      "latency_p95_ns": 159079.09999999992,
+      "latency_p99_ns": 207993.5,
+      "processing_events_per_second": 14160.93415233011
+    },
+    {
+      "scenario": "informed",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 45.0207,
+      "worst_drawdown_ticks": 68.9026,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 0,
+      "risk_breaches": 0,
+      "fills": 51,
+      "filled_qty": 120,
+      "submitted_qty": 918,
+      "fill_rate": 0.13071895424836602,
+      "fees_ticks": 11.9793,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.03333333333333333,
+          "observed_qty": 60,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.864406779661017,
+          "observed_qty": 59,
+          "censored_qty": 1
+        },
+        "sell_5": {
+          "mean_ticks": 1.0508474576271187,
+          "observed_qty": 59,
+          "censored_qty": 1
+        },
+        "sell_20": {
+          "mean_ticks": 1.305084745762712,
+          "observed_qty": 59,
+          "censored_qty": 1
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 26,
+          "filled_qty": 60
+        },
+        "sell": {
+          "fills": 25,
+          "filled_qty": 60
+        }
+      },
+      "processed_events": 1676,
+      "latency_p50_ns": 59604.0,
+      "latency_p95_ns": 182375.25,
+      "latency_p99_ns": 256729.25,
+      "processing_events_per_second": 13109.503936683912
+    },
+    {
+      "scenario": "informed",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 82.8997,
+      "worst_drawdown_ticks": 453.1235,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -13,
+      "risk_breaches": 0,
+      "fills": 78,
+      "filled_qty": 201,
+      "submitted_qty": 842,
+      "fill_rate": 0.23871733966745842,
+      "fees_ticks": 20.1003,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.1808510638297873,
+          "observed_qty": 94,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.9893617021276596,
+          "observed_qty": 94,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.1775700934579438,
+          "observed_qty": 107,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.17757009345794392,
+          "observed_qty": 107,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 38,
+          "filled_qty": 94
+        },
+        "sell": {
+          "fills": 40,
+          "filled_qty": 107
+        }
+      },
+      "processed_events": 1439,
+      "latency_p50_ns": 57500.0,
+      "latency_p95_ns": 136057.69999999998,
+      "latency_p99_ns": 167091.99999999974,
+      "processing_events_per_second": 14863.470809041957
+    },
+    {
+      "scenario": "informed",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": -198.4314,
+      "worst_drawdown_ticks": 276.9257,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 4,
+      "risk_breaches": 0,
+      "fills": 61,
+      "filled_qty": 164,
+      "submitted_qty": 1080,
+      "fill_rate": 0.15185185185185185,
+      "fees_ticks": 16.4314,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.27380952380952384,
+          "observed_qty": 84,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.48148148148148145,
+          "observed_qty": 81,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.775,
+          "observed_qty": 80,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.12987012987012986,
+          "observed_qty": 77,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 34,
+          "filled_qty": 84
+        },
+        "sell": {
+          "fills": 27,
+          "filled_qty": 80
+        }
+      },
+      "processed_events": 1594,
+      "latency_p50_ns": 57771.0,
+      "latency_p95_ns": 146752.4,
+      "latency_p99_ns": 193403.06999999995,
+      "processing_events_per_second": 15084.972733438604
+    },
+    {
+      "scenario": "informed",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": -173.0127,
+      "worst_drawdown_ticks": 182.3114,
+      "peak_inventory_lots": 5,
+      "final_inventory_lots": 2,
+      "risk_breaches": 0,
+      "fills": 44,
+      "filled_qty": 100,
+      "submitted_qty": 880,
+      "fill_rate": 0.11363636363636363,
+      "fees_ticks": 10.0127,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": -0.0196078431372549,
+          "observed_qty": 51,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -1.0784313725490196,
+          "observed_qty": 51,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.7551020408163265,
+          "observed_qty": 49,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": -0.75,
+          "observed_qty": 48,
+          "censored_qty": 1
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 22,
+          "filled_qty": 51
+        },
+        "sell": {
+          "fills": 22,
+          "filled_qty": 49
+        }
+      },
+      "processed_events": 1643,
+      "latency_p50_ns": 60167.0,
+      "latency_p95_ns": 157353.79999999987,
+      "latency_p99_ns": 204248.27999999965,
+      "processing_events_per_second": 14413.945006650198
+    },
+    {
+      "scenario": "sweep",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 220.4282,
+      "worst_drawdown_ticks": 140.0,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -20,
+      "risk_breaches": 0,
+      "fills": 39,
+      "filled_qty": 116,
+      "submitted_qty": 578,
+      "fill_rate": 0.20069204152249134,
+      "fees_ticks": 11.5718,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.5,
+          "observed_qty": 48,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.1875,
+          "observed_qty": 48,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 2.0,
+          "observed_qty": 68,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 2.7058823529411766,
+          "observed_qty": 68,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 16,
+          "filled_qty": 48
+        },
+        "sell": {
+          "fills": 23,
+          "filled_qty": 68
+        }
+      },
+      "processed_events": 1271,
+      "latency_p50_ns": 43375.0,
+      "latency_p95_ns": 92646.0,
+      "latency_p99_ns": 108320.79999999999,
+      "processing_events_per_second": 20831.92958198086
+    },
+    {
+      "scenario": "sweep",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": 54.0249,
+      "worst_drawdown_ticks": 49.1982,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -6,
+      "risk_breaches": 0,
+      "fills": 30,
+      "filled_qty": 90,
+      "submitted_qty": 975,
+      "fill_rate": 0.09230769230769231,
+      "fees_ticks": 8.9751,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.14285714285714285,
+          "observed_qty": 42,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.2857142857142857,
+          "observed_qty": 42,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.5,
+          "observed_qty": 48,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.6875,
+          "observed_qty": 48,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 14,
+          "filled_qty": 42
+        },
+        "sell": {
+          "fills": 16,
+          "filled_qty": 48
+        }
+      },
+      "processed_events": 1538,
+      "latency_p50_ns": 51958.5,
+      "latency_p95_ns": 127268.74999999999,
+      "latency_p99_ns": 175946.78999999978,
+      "processing_events_per_second": 16472.63216221451
+    },
+    {
+      "scenario": "sweep",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 68.1242,
+      "worst_drawdown_ticks": 24.2994,
+      "peak_inventory_lots": 7,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 27,
+      "filled_qty": 59,
+      "submitted_qty": 696,
+      "fill_rate": 0.08477011494252873,
+      "fees_ticks": 5.8758,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.9,
+          "observed_qty": 30,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.7,
+          "observed_qty": 30,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.3793103448275862,
+          "observed_qty": 29,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.6896551724137931,
+          "observed_qty": 29,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 10,
+          "filled_qty": 30
+        },
+        "sell": {
+          "fills": 17,
+          "filled_qty": 29
+        }
+      },
+      "processed_events": 1554,
+      "latency_p50_ns": 53062.5,
+      "latency_p95_ns": 130988.04999999999,
+      "latency_p99_ns": 177147.76000000007,
+      "processing_events_per_second": 16182.495226215975
+    },
+    {
+      "scenario": "sweep",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 356.3007,
+      "worst_drawdown_ticks": 242.1811,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -20,
+      "risk_breaches": 0,
+      "fills": 43,
+      "filled_qty": 128,
+      "submitted_qty": 584,
+      "fill_rate": 0.2191780821917808,
+      "fees_ticks": 12.6993,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 2.111111111111111,
+          "observed_qty": 54,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 2.6666666666666665,
+          "observed_qty": 54,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.5405405405405406,
+          "observed_qty": 74,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.2567567567567568,
+          "observed_qty": 74,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 18,
+          "filled_qty": 54
+        },
+        "sell": {
+          "fills": 25,
+          "filled_qty": 74
+        }
+      },
+      "processed_events": 1268,
+      "latency_p50_ns": 43624.5,
+      "latency_p95_ns": 96885.19999999997,
+      "latency_p99_ns": 114818.55999999997,
+      "processing_events_per_second": 20330.94676665473
+    },
+    {
+      "scenario": "sweep",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": 141.0738,
+      "worst_drawdown_ticks": 65.3583,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -6,
+      "risk_breaches": 0,
+      "fills": 30,
+      "filled_qty": 90,
+      "submitted_qty": 993,
+      "fill_rate": 0.09063444108761329,
+      "fees_ticks": 8.9262,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.35714285714285715,
+          "observed_qty": 42,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.0714285714285714,
+          "observed_qty": 42,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.4375,
+          "observed_qty": 48,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.375,
+          "observed_qty": 48,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 14,
+          "filled_qty": 42
+        },
+        "sell": {
+          "fills": 16,
+          "filled_qty": 48
+        }
+      },
+      "processed_events": 1546,
+      "latency_p50_ns": 51770.5,
+      "latency_p95_ns": 129271.25,
+      "latency_p99_ns": 172839.55,
+      "processing_events_per_second": 16853.317337870925
+    },
+    {
+      "scenario": "sweep",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": 127.746,
+      "worst_drawdown_ticks": 24.0,
+      "peak_inventory_lots": 5,
+      "final_inventory_lots": -5,
+      "risk_breaches": 0,
+      "fills": 23,
+      "filled_qty": 53,
+      "submitted_qty": 700,
+      "fill_rate": 0.07571428571428572,
+      "fees_ticks": 5.254,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.875,
+          "observed_qty": 24,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.625,
+          "observed_qty": 24,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.6551724137931034,
+          "observed_qty": 29,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.5517241379310345,
+          "observed_qty": 29,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 8,
+          "filled_qty": 24
+        },
+        "sell": {
+          "fills": 15,
+          "filled_qty": 29
+        }
+      },
+      "processed_events": 1552,
+      "latency_p50_ns": 50479.5,
+      "latency_p95_ns": 130393.9,
+      "latency_p99_ns": 170282.84,
+      "processing_events_per_second": 16800.56820560882
+    },
+    {
+      "scenario": "wide",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 821.6692,
+      "worst_drawdown_ticks": 90.0,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": 17,
+      "risk_breaches": 0,
+      "fills": 152,
+      "filled_qty": 393,
+      "submitted_qty": 1040,
+      "fill_rate": 0.3778846153846154,
+      "fees_ticks": 39.3308,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.7463414634146341,
+          "observed_qty": 205,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.8390243902439025,
+          "observed_qty": 205,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 2.189189189189189,
+          "observed_qty": 185,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 2.1945945945945944,
+          "observed_qty": 185,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 81,
+          "filled_qty": 205
+        },
+        "sell": {
+          "fills": 71,
+          "filled_qty": 188
+        }
+      },
+      "processed_events": 1540,
+      "latency_p50_ns": 64729.5,
+      "latency_p95_ns": 169421.15,
+      "latency_p99_ns": 206645.35999999996,
+      "processing_events_per_second": 13172.009968063949
+    },
+    {
+      "scenario": "wide",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": 286.6597,
+      "worst_drawdown_ticks": 98.0052,
+      "peak_inventory_lots": 12,
+      "final_inventory_lots": 7,
+      "risk_breaches": 0,
+      "fills": 121,
+      "filled_qty": 333,
+      "submitted_qty": 1155,
+      "fill_rate": 0.2883116883116883,
+      "fees_ticks": 33.3403,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.5764705882352941,
+          "observed_qty": 170,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.22560975609756098,
+          "observed_qty": 164,
+          "censored_qty": 6
+        },
+        "sell_5": {
+          "mean_ticks": 0.975,
+          "observed_qty": 160,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 1.1125,
+          "observed_qty": 160,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 63,
+          "filled_qty": 170
+        },
+        "sell": {
+          "fills": 58,
+          "filled_qty": 163
+        }
+      },
+      "processed_events": 1621,
+      "latency_p50_ns": 64334.0,
+      "latency_p95_ns": 168458.0,
+      "latency_p99_ns": 207908.3999999999,
+      "processing_events_per_second": 13457.940411909449
+    },
+    {
+      "scenario": "wide",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 223.8406,
+      "worst_drawdown_ticks": 93.2128,
+      "peak_inventory_lots": 11,
+      "final_inventory_lots": 7,
+      "risk_breaches": 0,
+      "fills": 113,
+      "filled_qty": 291,
+      "submitted_qty": 992,
+      "fill_rate": 0.2933467741935484,
+      "fees_ticks": 29.1594,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": -0.3422818791946309,
+          "observed_qty": 149,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.547945205479452,
+          "observed_qty": 146,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 2.1223021582733814,
+          "observed_qty": 139,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 2.2517985611510793,
+          "observed_qty": 139,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 61,
+          "filled_qty": 149
+        },
+        "sell": {
+          "fills": 52,
+          "filled_qty": 142
+        }
+      },
+      "processed_events": 1638,
+      "latency_p50_ns": 66166.5,
+      "latency_p95_ns": 172703.64999999997,
+      "latency_p99_ns": 207096.45999999982,
+      "processing_events_per_second": 13069.93337549597
+    },
+    {
+      "scenario": "wide",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 921.4347,
+      "worst_drawdown_ticks": 71.0925,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -20,
+      "risk_breaches": 0,
+      "fills": 146,
+      "filled_qty": 358,
+      "submitted_qty": 938,
+      "fill_rate": 0.3816631130063966,
+      "fees_ticks": 35.5653,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.8461538461538463,
+          "observed_qty": 169,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.6923076923076923,
+          "observed_qty": 169,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.8677248677248677,
+          "observed_qty": 189,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.6042780748663101,
+          "observed_qty": 187,
+          "censored_qty": 2
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 70,
+          "filled_qty": 169
+        },
+        "sell": {
+          "fills": 76,
+          "filled_qty": 189
+        }
+      },
+      "processed_events": 1479,
+      "latency_p50_ns": 62166.0,
+      "latency_p95_ns": 155695.29999999996,
+      "latency_p99_ns": 189451.52000000002,
+      "processing_events_per_second": 14145.370296815012
+    },
+    {
+      "scenario": "wide",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": 208.8296,
+      "worst_drawdown_ticks": 81.2715,
+      "peak_inventory_lots": 12,
+      "final_inventory_lots": -9,
+      "risk_breaches": 0,
+      "fills": 106,
+      "filled_qty": 273,
+      "submitted_qty": 1080,
+      "fill_rate": 0.25277777777777777,
+      "fees_ticks": 27.1704,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": -1.6666666666666667,
+          "observed_qty": 132,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -1.7906976744186047,
+          "observed_qty": 129,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 2.5925925925925926,
+          "observed_qty": 135,
+          "censored_qty": 6
+        },
+        "sell_20": {
+          "mean_ticks": 2.3484848484848486,
+          "observed_qty": 132,
+          "censored_qty": 9
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 52,
+          "filled_qty": 132
+        },
+        "sell": {
+          "fills": 54,
+          "filled_qty": 141
+        }
+      },
+      "processed_events": 1582,
+      "latency_p50_ns": 60250.0,
+      "latency_p95_ns": 155326.8,
+      "latency_p99_ns": 194916.5000000001,
+      "processing_events_per_second": 14353.487268647326
+    },
+    {
+      "scenario": "wide",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": 271.389,
+      "worst_drawdown_ticks": 49.2824,
+      "peak_inventory_lots": 12,
+      "final_inventory_lots": -12,
+      "risk_breaches": 0,
+      "fills": 109,
+      "filled_qty": 248,
+      "submitted_qty": 966,
+      "fill_rate": 0.2567287784679089,
+      "fees_ticks": 24.611,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.7372881355932204,
+          "observed_qty": 118,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.6101694915254237,
+          "observed_qty": 118,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.031496062992125984,
+          "observed_qty": 127,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": -0.33064516129032256,
+          "observed_qty": 124,
+          "censored_qty": 6
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 49,
+          "filled_qty": 118
+        },
+        "sell": {
+          "fills": 60,
+          "filled_qty": 130
+        }
+      },
+      "processed_events": 1630,
+      "latency_p50_ns": 65271.0,
+      "latency_p95_ns": 169106.55,
+      "latency_p99_ns": 208294.68000000002,
+      "processing_events_per_second": 13290.711733105549
+    },
+    {
+      "scenario": "stale",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 271.476,
+      "worst_drawdown_ticks": 66.0,
+      "peak_inventory_lots": 12,
+      "final_inventory_lots": -7,
+      "risk_breaches": 0,
+      "fills": 60,
+      "filled_qty": 155,
+      "submitted_qty": 570,
+      "fill_rate": 0.2719298245614035,
+      "fees_ticks": 15.524,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.472972972972973,
+          "observed_qty": 74,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.635135135135135,
+          "observed_qty": 74,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.9012345679012346,
+          "observed_qty": 81,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 2.1358024691358026,
+          "observed_qty": 81,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 29,
+          "filled_qty": 74
+        },
+        "sell": {
+          "fills": 31,
+          "filled_qty": 81
+        }
+      },
+      "processed_events": 1253,
+      "latency_p50_ns": 38792.0,
+      "latency_p95_ns": 85992.19999999998,
+      "latency_p99_ns": 111953.16000000002,
+      "processing_events_per_second": 23951.01667287042
+    },
+    {
+      "scenario": "stale",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": 122.3703,
+      "worst_drawdown_ticks": 15.3003,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -4,
+      "risk_breaches": 0,
+      "fills": 45,
+      "filled_qty": 126,
+      "submitted_qty": 591,
+      "fill_rate": 0.2131979695431472,
+      "fees_ticks": 12.6297,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.5737704918032787,
+          "observed_qty": 61,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.47540983606557374,
+          "observed_qty": 61,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.3692307692307693,
+          "observed_qty": 65,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.7692307692307692,
+          "observed_qty": 65,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 22,
+          "filled_qty": 61
+        },
+        "sell": {
+          "fills": 23,
+          "filled_qty": 65
+        }
+      },
+      "processed_events": 1273,
+      "latency_p50_ns": 37750.0,
+      "latency_p95_ns": 87049.99999999999,
+      "latency_p99_ns": 109338.27999999994,
+      "processing_events_per_second": 24161.97153184508
+    },
+    {
+      "scenario": "stale",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 77.7748,
+      "worst_drawdown_ticks": 22.1005,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 0,
+      "risk_breaches": 0,
+      "fills": 39,
+      "filled_qty": 102,
+      "submitted_qty": 515,
+      "fill_rate": 0.19805825242718447,
+      "fees_ticks": 10.2252,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.2549019607843137,
+          "observed_qty": 51,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.09803921568627451,
+          "observed_qty": 51,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.8627450980392157,
+          "observed_qty": 51,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 2.392156862745098,
+          "observed_qty": 51,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 21,
+          "filled_qty": 51
+        },
+        "sell": {
+          "fills": 18,
+          "filled_qty": 51
+        }
+      },
+      "processed_events": 1293,
+      "latency_p50_ns": 39167.0,
+      "latency_p95_ns": 88541.79999999994,
+      "latency_p99_ns": 114548.64,
+      "processing_events_per_second": 23448.175533368467
+    },
+    {
+      "scenario": "stale",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 380.7617,
+      "worst_drawdown_ticks": 45.0,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": 5,
+      "risk_breaches": 0,
+      "fills": 49,
+      "filled_qty": 123,
+      "submitted_qty": 438,
+      "fill_rate": 0.2808219178082192,
+      "fees_ticks": 12.2383,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.5625,
+          "observed_qty": 64,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.4375,
+          "observed_qty": 64,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 2.0,
+          "observed_qty": 59,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.694915254237288,
+          "observed_qty": 59,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 28,
+          "filled_qty": 64
+        },
+        "sell": {
+          "fills": 21,
+          "filled_qty": 59
+        }
+      },
+      "processed_events": 1173,
+      "latency_p50_ns": 31625.0,
+      "latency_p95_ns": 68666.0,
+      "latency_p99_ns": 92334.99999999999,
+      "processing_events_per_second": 28379.723899400193
+    },
+    {
+      "scenario": "stale",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": 147.4613,
+      "worst_drawdown_ticks": 19.5973,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 2,
+      "risk_breaches": 0,
+      "fills": 47,
+      "filled_qty": 116,
+      "submitted_qty": 519,
+      "fill_rate": 0.22350674373795762,
+      "fees_ticks": 11.5387,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.1864406779661017,
+          "observed_qty": 59,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.1016949152542373,
+          "observed_qty": 59,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 1.4912280701754386,
+          "observed_qty": 57,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 1.2105263157894737,
+          "observed_qty": 57,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 24,
+          "filled_qty": 59
+        },
+        "sell": {
+          "fills": 23,
+          "filled_qty": 57
+        }
+      },
+      "processed_events": 1232,
+      "latency_p50_ns": 34167.0,
+      "latency_p95_ns": 75245.35,
+      "latency_p99_ns": 98060.73000000008,
+      "processing_events_per_second": 26834.96604788691
+    },
+    {
+      "scenario": "stale",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": 77.5613,
+      "worst_drawdown_ticks": 27.8976,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 3,
+      "risk_breaches": 0,
+      "fills": 43,
+      "filled_qty": 95,
+      "submitted_qty": 454,
+      "fill_rate": 0.2092511013215859,
+      "fees_ticks": 9.4387,
+      "suppressed_decisions": 425,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.4081632653061225,
+          "observed_qty": 49,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.4285714285714286,
+          "observed_qty": 49,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.4782608695652174,
+          "observed_qty": 46,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": 0.6739130434782609,
+          "observed_qty": 46,
+          "censored_qty": 0
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 20,
+          "filled_qty": 49
+        },
+        "sell": {
+          "fills": 23,
+          "filled_qty": 46
+        }
+      },
+      "processed_events": 1255,
+      "latency_p50_ns": 36250.0,
+      "latency_p95_ns": 83166.3,
+      "latency_p99_ns": 103588.36000000003,
+      "processing_events_per_second": 25122.87437712037
+    },
+    {
+      "scenario": "race",
+      "seed": 1,
+      "policy": "fixed",
+      "net_pnl_ticks": 1018.9577,
+      "worst_drawdown_ticks": 32.3015,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": 14,
+      "risk_breaches": 0,
+      "fills": 199,
+      "filled_qty": 500,
+      "submitted_qty": 1105,
+      "fill_rate": 0.45248868778280543,
+      "fees_ticks": 50.0423,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.6575875486381324,
+          "observed_qty": 257,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.7609561752988048,
+          "observed_qty": 251,
+          "censored_qty": 6
+        },
+        "sell_5": {
+          "mean_ticks": 1.8458333333333334,
+          "observed_qty": 240,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 1.8708333333333333,
+          "observed_qty": 240,
+          "censored_qty": 3
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 103,
+          "filled_qty": 257
+        },
+        "sell": {
+          "fills": 96,
+          "filled_qty": 243
+        }
+      },
+      "processed_events": 1557,
+      "latency_p50_ns": 72917.0,
+      "latency_p95_ns": 181683.39999999994,
+      "latency_p99_ns": 224970.00000000003,
+      "processing_events_per_second": 12013.424666429557
+    },
+    {
+      "scenario": "race",
+      "seed": 1,
+      "policy": "inventory",
+      "net_pnl_ticks": 240.6653,
+      "worst_drawdown_ticks": 13.5015,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 140,
+      "filled_qty": 373,
+      "submitted_qty": 1179,
+      "fill_rate": 0.31636980491942324,
+      "fees_ticks": 37.3347,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.732620320855615,
+          "observed_qty": 187,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.5380434782608695,
+          "observed_qty": 184,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.6108108108108108,
+          "observed_qty": 185,
+          "censored_qty": 1
+        },
+        "sell_20": {
+          "mean_ticks": 0.6,
+          "observed_qty": 185,
+          "censored_qty": 1
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 71,
+          "filled_qty": 187
+        },
+        "sell": {
+          "fills": 69,
+          "filled_qty": 186
+        }
+      },
+      "processed_events": 1631,
+      "latency_p50_ns": 70750.0,
+      "latency_p95_ns": 177770.5,
+      "latency_p99_ns": 230724.9000000001,
+      "processing_events_per_second": 12375.059791607484
+    },
+    {
+      "scenario": "race",
+      "seed": 1,
+      "policy": "toxicity",
+      "net_pnl_ticks": 258.4688,
+      "worst_drawdown_ticks": 13.5015,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": 1,
+      "risk_breaches": 0,
+      "fills": 134,
+      "filled_qty": 325,
+      "submitted_qty": 1011,
+      "fill_rate": 0.32146389713155293,
+      "fees_ticks": 32.5312,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.5766871165644172,
+          "observed_qty": 163,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.46875,
+          "observed_qty": 160,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 1.186335403726708,
+          "observed_qty": 161,
+          "censored_qty": 1
+        },
+        "sell_20": {
+          "mean_ticks": 1.1801242236024845,
+          "observed_qty": 161,
+          "censored_qty": 1
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 69,
+          "filled_qty": 163
+        },
+        "sell": {
+          "fills": 65,
+          "filled_qty": 162
+        }
+      },
+      "processed_events": 1635,
+      "latency_p50_ns": 70709.0,
+      "latency_p95_ns": 174650.09999999995,
+      "latency_p99_ns": 225748.34000000003,
+      "processing_events_per_second": 12425.246279590581
+    },
+    {
+      "scenario": "race",
+      "seed": 2,
+      "policy": "fixed",
+      "net_pnl_ticks": 773.7973,
+      "worst_drawdown_ticks": 166.189,
+      "peak_inventory_lots": 20,
+      "final_inventory_lots": -7,
+      "risk_breaches": 0,
+      "fills": 174,
+      "filled_qty": 435,
+      "submitted_qty": 973,
+      "fill_rate": 0.447070914696814,
+      "fees_ticks": 43.2027,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.7570093457943925,
+          "observed_qty": 214,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.5781990521327014,
+          "observed_qty": 211,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 1.758139534883721,
+          "observed_qty": 215,
+          "censored_qty": 6
+        },
+        "sell_20": {
+          "mean_ticks": 1.645933014354067,
+          "observed_qty": 209,
+          "censored_qty": 12
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 86,
+          "filled_qty": 214
+        },
+        "sell": {
+          "fills": 88,
+          "filled_qty": 221
+        }
+      },
+      "processed_events": 1488,
+      "latency_p50_ns": 67479.5,
+      "latency_p95_ns": 162262.3,
+      "latency_p99_ns": 206669.70999999993,
+      "processing_events_per_second": 13119.98821740413
+    },
+    {
+      "scenario": "race",
+      "seed": 2,
+      "policy": "inventory",
+      "net_pnl_ticks": 261.4202,
+      "worst_drawdown_ticks": 21.4943,
+      "peak_inventory_lots": 7,
+      "final_inventory_lots": -6,
+      "risk_breaches": 0,
+      "fills": 123,
+      "filled_qty": 308,
+      "submitted_qty": 1092,
+      "fill_rate": 0.28205128205128205,
+      "fees_ticks": 30.5798,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.1523178807947019,
+          "observed_qty": 151,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.0202702702702702,
+          "observed_qty": 148,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.7077922077922078,
+          "observed_qty": 154,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 0.7567567567567568,
+          "observed_qty": 148,
+          "censored_qty": 9
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 59,
+          "filled_qty": 151
+        },
+        "sell": {
+          "fills": 64,
+          "filled_qty": 157
+        }
+      },
+      "processed_events": 1583,
+      "latency_p50_ns": 64791.0,
+      "latency_p95_ns": 161399.99999999985,
+      "latency_p99_ns": 202607.3800000001,
+      "processing_events_per_second": 13810.318770074471
+    },
+    {
+      "scenario": "race",
+      "seed": 2,
+      "policy": "toxicity",
+      "net_pnl_ticks": 253.8108,
+      "worst_drawdown_ticks": 20.4945,
+      "peak_inventory_lots": 7,
+      "final_inventory_lots": -6,
+      "risk_breaches": 0,
+      "fills": 120,
+      "filled_qty": 284,
+      "submitted_qty": 939,
+      "fill_rate": 0.30244941427050054,
+      "fees_ticks": 28.1892,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 1.5035971223021583,
+          "observed_qty": 139,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 1.4191176470588236,
+          "observed_qty": 136,
+          "censored_qty": 3
+        },
+        "sell_5": {
+          "mean_ticks": 0.6267605633802817,
+          "observed_qty": 142,
+          "censored_qty": 3
+        },
+        "sell_20": {
+          "mean_ticks": 0.7279411764705882,
+          "observed_qty": 136,
+          "censored_qty": 9
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 56,
+          "filled_qty": 139
+        },
+        "sell": {
+          "fills": 64,
+          "filled_qty": 145
+        }
+      },
+      "processed_events": 1593,
+      "latency_p50_ns": 63208.0,
+      "latency_p95_ns": 166216.79999999996,
+      "latency_p99_ns": 204092.71999999983,
+      "processing_events_per_second": 13799.923682003984
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "normal",
+      "policy": "fixed",
+      "net_pnl_ticks": 670.07915,
+      "worst_drawdown_ticks": 100.90035,
+      "peak_inventory_lots": 20,
+      "fills": 114.5,
+      "fill_rate": 0.29943897385757856,
+      "filled_qty": 285,
+      "fees_ticks": 28.42085,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "normal",
+      "policy": "inventory",
+      "net_pnl_ticks": 166.80515,
+      "worst_drawdown_ticks": 28.099249999999998,
+      "peak_inventory_lots": 6,
+      "fills": 79,
+      "fill_rate": 0.20181180311360516,
+      "filled_qty": 212.5,
+      "fees_ticks": 21.194850000000002,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "normal",
+      "policy": "toxicity",
+      "net_pnl_ticks": 127.55105,
+      "worst_drawdown_ticks": 28.39235,
+      "peak_inventory_lots": 6,
+      "fills": 71.5,
+      "fill_rate": 0.20024122477357287,
+      "filled_qty": 185,
+      "fees_ticks": 18.44895,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "informed",
+      "policy": "fixed",
+      "net_pnl_ticks": 263.33590000000004,
+      "worst_drawdown_ticks": 337.81165,
+      "peak_inventory_lots": 20,
+      "fills": 92.5,
+      "fill_rate": 0.2453165242398595,
+      "filled_qty": 232,
+      "fees_ticks": 23.1641,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "informed",
+      "policy": "inventory",
+      "net_pnl_ticks": -130.1977,
+      "worst_drawdown_ticks": 206.8478,
+      "peak_inventory_lots": 7.5,
+      "fills": 72.5,
+      "fill_rate": 0.17116402116402116,
+      "filled_qty": 192,
+      "fees_ticks": 19.197699999999998,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "informed",
+      "policy": "toxicity",
+      "net_pnl_ticks": -63.995999999999995,
+      "worst_drawdown_ticks": 125.607,
+      "peak_inventory_lots": 5.5,
+      "fills": 47.5,
+      "fill_rate": 0.12217765894236482,
+      "filled_qty": 110,
+      "fees_ticks": 10.996,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "sweep",
+      "policy": "fixed",
+      "net_pnl_ticks": 288.36445000000003,
+      "worst_drawdown_ticks": 191.09055,
+      "peak_inventory_lots": 20,
+      "fills": 41,
+      "fill_rate": 0.20993506185713606,
+      "filled_qty": 122,
+      "fees_ticks": 12.135549999999999,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "sweep",
+      "policy": "inventory",
+      "net_pnl_ticks": 97.54935,
+      "worst_drawdown_ticks": 57.27825,
+      "peak_inventory_lots": 6,
+      "fills": 30,
+      "fill_rate": 0.0914710666976528,
+      "filled_qty": 90,
+      "fees_ticks": 8.95065,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "sweep",
+      "policy": "toxicity",
+      "net_pnl_ticks": 97.9351,
+      "worst_drawdown_ticks": 24.1497,
+      "peak_inventory_lots": 6,
+      "fills": 25,
+      "fill_rate": 0.08024220032840723,
+      "filled_qty": 56,
+      "fees_ticks": 5.5649,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "wide",
+      "policy": "fixed",
+      "net_pnl_ticks": 871.55195,
+      "worst_drawdown_ticks": 80.54625,
+      "peak_inventory_lots": 20,
+      "fills": 149,
+      "fill_rate": 0.37977386419550596,
+      "filled_qty": 375.5,
+      "fees_ticks": 37.44805,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "wide",
+      "policy": "inventory",
+      "net_pnl_ticks": 247.74464999999998,
+      "worst_drawdown_ticks": 89.63835,
+      "peak_inventory_lots": 12,
+      "fills": 113.5,
+      "fill_rate": 0.27054473304473303,
+      "filled_qty": 303,
+      "fees_ticks": 30.25535,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "wide",
+      "policy": "toxicity",
+      "net_pnl_ticks": 247.6148,
+      "worst_drawdown_ticks": 71.2476,
+      "peak_inventory_lots": 11.5,
+      "fills": 111,
+      "fill_rate": 0.2750377763307287,
+      "filled_qty": 269.5,
+      "fees_ticks": 26.8852,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "stale",
+      "policy": "fixed",
+      "net_pnl_ticks": 326.11885,
+      "worst_drawdown_ticks": 55.5,
+      "peak_inventory_lots": 16,
+      "fills": 54.5,
+      "fill_rate": 0.27637587118481133,
+      "filled_qty": 139,
+      "fees_ticks": 13.88115,
+      "suppressed_decisions": 425,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "stale",
+      "policy": "inventory",
+      "net_pnl_ticks": 134.9158,
+      "worst_drawdown_ticks": 17.4488,
+      "peak_inventory_lots": 6,
+      "fills": 46,
+      "fill_rate": 0.21835235664055241,
+      "filled_qty": 121,
+      "fees_ticks": 12.0842,
+      "suppressed_decisions": 425,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "stale",
+      "policy": "toxicity",
+      "net_pnl_ticks": 77.66805,
+      "worst_drawdown_ticks": 24.99905,
+      "peak_inventory_lots": 6,
+      "fills": 41,
+      "fill_rate": 0.20365467687438518,
+      "filled_qty": 98.5,
+      "fees_ticks": 9.831949999999999,
+      "suppressed_decisions": 425,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "race",
+      "policy": "fixed",
+      "net_pnl_ticks": 896.3775,
+      "worst_drawdown_ticks": 99.24525,
+      "peak_inventory_lots": 20,
+      "fills": 186.5,
+      "fill_rate": 0.4497798012398097,
+      "filled_qty": 467.5,
+      "fees_ticks": 46.6225,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "race",
+      "policy": "inventory",
+      "net_pnl_ticks": 251.04275,
+      "worst_drawdown_ticks": 17.4979,
+      "peak_inventory_lots": 6.5,
+      "fills": 131.5,
+      "fill_rate": 0.29921054348535264,
+      "filled_qty": 340.5,
+      "fees_ticks": 33.95725,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    },
+    {
+      "scenario": "race",
+      "policy": "toxicity",
+      "net_pnl_ticks": 256.1398,
+      "worst_drawdown_ticks": 16.997999999999998,
+      "peak_inventory_lots": 6.5,
+      "fills": 127,
+      "fill_rate": 0.3119566557010267,
+      "filled_qty": 304.5,
+      "fees_ticks": 30.3602,
+      "suppressed_decisions": 0,
+      "risk_breaches": 0
+    }
+  ],
+  "paired_differences": [
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -542.5281,
+      "seed_differences": [
+        -523.3043,
+        -561.7519
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -72.50800000000001,
+      "seed_differences": [
+        -31.6994,
+        -113.31660000000001
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -100,
+      "seed_differences": [
+        -107,
+        -93
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.09919774908400568,
+      "seed_differences": [
+        -0.09561786362633823,
+        -0.10277763454167313
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -39.2541,
+      "seed_differences": [
+        -31.997600000000006,
+        -46.5106
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": 0.2931000000000008,
+      "seed_differences": [
+        -3.3003,
+        3.8865000000000016
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -27.5,
+      "seed_differences": [
+        -20,
+        -35
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "normal",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.001570578340032311,
+      "seed_differences": [
+        0.007200832507121169,
+        -0.01034198918718579
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -327.3319,
+      "seed_differences": [
+        -398.75140000000005,
+        -255.9124
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -212.20465,
+      "seed_differences": [
+        -153.5972,
+        -270.8121
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -122,
+      "seed_differences": [
+        -143,
+        -101
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.12313886529749467,
+      "seed_differences": [
+        -0.12119675456389453,
+        -0.1250809760310948
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": 66.2017,
+      "seed_differences": [
+        106.9847,
+        25.4187
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -81.24080000000001,
+      "seed_differences": [
+        -67.8673,
+        -94.61430000000001
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -82,
+      "seed_differences": [
+        -100,
+        -64
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "informed",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.04898636222165633,
+      "seed_differences": [
+        -0.059757236227824445,
+        -0.038215488215488216
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -190.42935,
+      "seed_differences": [
+        -152.304,
+        -228.55470000000003
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -166.94085,
+      "seed_differences": [
+        -115.70060000000001,
+        -218.1811
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -66,
+      "seed_differences": [
+        -57,
+        -75
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.12969286152872883,
+      "seed_differences": [
+        -0.11592192657996261,
+        -0.14346379647749508
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": 0.3857499999999945,
+      "seed_differences": [
+        14.0993,
+        -13.32780000000001
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -33.128550000000004,
+      "seed_differences": [
+        -24.8988,
+        -41.3583
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -34,
+      "seed_differences": [
+        -31,
+        -37
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "sweep",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.011228866369245576,
+      "seed_differences": [
+        -0.0075375773651635836,
+        -0.014920155373327568
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -623.93715,
+      "seed_differences": [
+        -597.8286,
+        -650.0457
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -9.298649999999999,
+      "seed_differences": [
+        3.2128000000000014,
+        -21.8101
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -106,
+      "seed_differences": [
+        -102,
+        -110
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.10473608786477734,
+      "seed_differences": [
+        -0.084537841191067,
+        -0.12493433453848768
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -0.12984999999999047,
+      "seed_differences": [
+        -62.81909999999999,
+        62.55940000000001
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -18.39075,
+      "seed_differences": [
+        -4.792400000000001,
+        -31.9891
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -33.5,
+      "seed_differences": [
+        -42,
+        -25
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "wide",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": 0.004493043285995618,
+      "seed_differences": [
+        0.00503508588186008,
+        0.003951000690131157
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -248.45080000000002,
+      "seed_differences": [
+        -193.7012,
+        -303.2004
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -30.500950000000003,
+      "seed_differences": [
+        -43.8995,
+        -17.1024
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -40.5,
+      "seed_differences": [
+        -53,
+        -28
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.07272119431042617,
+      "seed_differences": [
+        -0.07387157213421905,
+        -0.0715708164866333
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -57.247749999999996,
+      "seed_differences": [
+        -44.5955,
+        -69.89999999999999
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": 7.55025,
+      "seed_differences": [
+        6.8002,
+        8.3003
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -22.5,
+      "seed_differences": [
+        -24,
+        -21
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "stale",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.014697679766167232,
+      "seed_differences": [
+        -0.015139717115962736,
+        -0.014255642416371728
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": -640.2377,
+      "seed_differences": [
+        -760.4889000000001,
+        -519.9865
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -82.24725000000001,
+      "seed_differences": [
+        -18.799999999999997,
+        -145.6945
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -163,
+      "seed_differences": [
+        -175,
+        -151
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-fixed",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": -0.13782314553878297,
+      "seed_differences": [
+        -0.1310247906512525,
+        -0.14462150042631344
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "net_pnl_ticks",
+      "n": 2,
+      "mean_difference": 5.097049999999982,
+      "seed_differences": [
+        17.803499999999985,
+        -7.609400000000022
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "worst_drawdown_ticks",
+      "n": 2,
+      "mean_difference": -0.49990000000000023,
+      "seed_differences": [
+        0.0,
+        -0.9998000000000005
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "filled_qty",
+      "n": 2,
+      "mean_difference": -36,
+      "seed_differences": [
+        -48,
+        -24
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    },
+    {
+      "scenario": "race",
+      "comparison": "toxicity-minus-inventory",
+      "metric": "fill_rate",
+      "n": 2,
+      "mean_difference": 0.012746112215674094,
+      "seed_differences": [
+        0.005094092212129697,
+        0.02039813221921849
+      ],
+      "ci95_low": null,
+      "ci95_high": null,
+      "interval_method": "not computed; eight seeds required"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Problem 3 — Adversarial Market-Making Agent
+
+Candidate: [FULL NAME] · Roll number: [ROLL NUMBER]  
+Institution: VIT Vellore · Repository: [REVIEWER-ACCESSIBLE URL]  
+Submitted SHA: authoritative full frozen SHA in the coordinator message; this tracked report cannot embed its own containing commit hash. Official PDF/template was unavailable; section order follows the supplied instructions and needs verification.
+
+## 1. Problem Definition
+
+Quote both sides of a synthetic market while controlling inventory, stale exposure and toxic fills. Test whether causal toxicity protection compensates for lost spread and fill opportunities. Synthetic profitability does not establish live or tournament profitability.
+
+## 2. Solution Approach with usecase
+
+Replay identical feeds through fixed-spread, inventory-skew and inventory-plus-toxicity policies. The use case is reproducible adversarial strategy comparison. Inventory shifts reservation price; rolling absolute mid changes and directional trade-volume imbalance widen exposed quotes and reduce size. Features use only observations already processed. Hand-selected defaults are frozen; development seeds 1–2, held-out seeds 100–107 and independent stress seeds 200–203 remain separate. No model training or runtime LLM is involved.
+
+## 3. User Interface Design wherever applicable
+
+`make run` executes tests and the versioned sample without dependency installation. CLI options select policy, scenario, seed, config and local JSONL input. JSON/CSV outputs expose P&L, risk, fills, side-specific markouts and timing. `make evaluate` and `make bench` reproduce optional heavier experiments.
+
+## 4. System Architecture & Technical Approach
+
+A local adapter feeds a deterministic heap ordered by timestamp, external-before-ack priority and stable sequence. A synchronous writer owns book, orders and ledger. Prices/lots are integers; cash uses 1/10000 tick subunits with upward per-fill fee rounding. Pending/live/canceling orders reserve risk. Conservative strict trade-through fills consume assumed queue-ahead volume and share remaining aggressor quantity. No fills are inferred merely from touches. Acknowledgment rejects stale or newly marketable passive quotes. Official adapter compatibility awaits real sample-message contract tests.
+
+## 5. Invariants, Concurrency & Edge Conditions
+
+Thirty-six tests pass through unittest and pytest. Coverage includes duplicate fills, overfills, cash/position conservation, partial cancellation fills, cancel-before-ack, same-time races, worst-case pending exposure, no crossed pending replacements, stale/gap recovery, bursts, malformed inputs, deterministic replay and future-perturbation causality. Cancellation retains exposure through acknowledgment. Invalid input batches fail transactionally. Timers are required during silent feeds. Final inventory is marked without forced liquidation.
+
+## 6. Empirical Benchmarks & Performance Metrics
+
+There are 144 held-out and 72 independent stress replays, with zero detected invariant breaches. Toxicity-minus-inventory mean P&L in ticks: normal −21.476, informed +39.859, sweep −12.492, wide +66.946, stale −20.422, race −1.700. Five of six exploratory paired 95% intervals cross zero; stale is [−39.061, −1.783]. Fixed spread has higher mean P&L in all scenarios. Toxicity sacrifices mean filled lots versus inventory in every scenario. Per-side quantity-weighted 5/20-unit signed markouts, censored tails, drawdown, fees and peak inventory are in artifacts.
+
+On macOS arm64/Python 3.14.6, informed/toxicity seed701 replay measures 900 external events in 0.119s, and 9,000 in 10.866s. All-event p50/p95/p99: 61/160/211µs and 523/1491/2331µs respectively. Timing includes invariant checks; exact workload/scope and source/config hashes are recorded.
+
+## 7. Trade-Off Analysis & Scalability Limits
+
+The measured 10× bottleneck is `assert_invariants`: historical order/fill scans, 5.147s own profile time. Proposed remediation is active-order indexing plus incremental reconciliation, retaining full audits in tests/periodic checks. The 10× workload takes roughly 92× wall time. Queue assumptions, simple flow/jumps, absent impact and coarse feature proxies limit conclusions. Docker digest is verified; daemon unavailable, so cold container build is unverified. Reviewer access, identity, official rules and deadline remain pending.
+
+## 8. AI Assistance Audit Log
+
+Codex (GPT-6 system identity) implemented and integrated; requested inherited-model agents supplied tests, benchmarks and read-only review. Tools included terminal/Python/Make/pytest/Git/Docker and patching. A real AI defect committed deduplication IDs before full batch validation, silently dropping valid retries. It was reproduced, corrected with transactional staging, and regression-tested. `docs/AI_AUDIT.md` records evidence and additional acknowledgment/clock fixes. No public push, access grant or submission occurred.

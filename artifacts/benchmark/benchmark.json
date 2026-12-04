@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "data": "synthetic; no official venue feed or adapter contract supplied",
+    "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.14.6",
+    "source_sha256": "5cf8ae135cbc89b428fe82507021e5cd89a3bc4ef86e22bd9f6f30929340bc45",
+    "timing_scope": "event heap pop, handlers, quote decisions, full invariant checks and equity recording; excludes input validation, initial heap loading, feature feed generation, evaluation and I/O",
+    "units": "prices/PnL/markouts in ticks; quantity in lots; timestamps/horizons in synthetic time units",
+    "markout_convention": "quantity-weighted side*(future_mid-fill_price), fee exclusive; first received accepted book snapshot at or after fill.ts+horizon; unavailable tail censored; gaps can extend effective horizon"
+  },
+  "policy": "toxicity",
+  "scenario": "informed",
+  "seed": 701,
+  "config": {
+    "limit": 20,
+    "size": 3,
+    "half_spread": 2,
+    "skew": 1,
+    "ack_latency": 2,
+    "cancel_latency": 3,
+    "stale_after": 12,
+    "fee_bps": 1,
+    "queue_ahead": 2,
+    "feature_window": 20,
+    "toxicity_bound": 5
+  },
+  "config_sha256": "3acf4fe131bb8cbeb5df643784173789c8ee8b9d2b39587be0981ff0ec820349",
+  "workloads": [
+    {
+      "scale": 1,
+      "external_events": 900,
+      "elapsed_seconds": 0.1186367500340566,
+      "end_to_end_events_per_second": 7586.182188416662,
+      "net_pnl_ticks": -73.5428,
+      "worst_drawdown_ticks": 97.9603,
+      "peak_inventory_lots": 6,
+      "final_inventory_lots": -2,
+      "risk_breaches": 0,
+      "fills": 51,
+      "filled_qty": 116,
+      "submitted_qty": 888,
+      "fill_rate": 0.13063063063063063,
+      "fees_ticks": 11.5428,
+      "suppressed_decisions": 0,
+      "decisions": 900,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.17543859649122806,
+          "observed_qty": 57,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": 0.07017543859649122,
+          "observed_qty": 57,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.40350877192982454,
+          "observed_qty": 57,
+          "censored_qty": 2
+        },
+        "sell_20": {
+          "mean_ticks": -0.018518518518518517,
+          "observed_qty": 54,
+          "censored_qty": 5
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 25,
+          "filled_qty": 57
+        },
+        "sell": {
+          "fills": 26,
+          "filled_qty": 59
+        }
+      },
+      "processed_events": 1653,
+      "latency_p50_ns": 61000.0,
+      "latency_p95_ns": 159533.19999999998,
+      "latency_p99_ns": 211215.00000000003,
+      "processing_events_per_second": 14056.34966939389
+    },
+    {
+      "scale": 10,
+      "external_events": 9000,
+      "elapsed_seconds": 10.866270541911945,
+      "end_to_end_events_per_second": 828.25105129551,
+      "net_pnl_ticks": -1356.349,
+      "worst_drawdown_ticks": 1376.9565,
+      "peak_inventory_lots": 8,
+      "final_inventory_lots": -7,
+      "risk_breaches": 0,
+      "fills": 560,
+      "filled_qty": 1281,
+      "submitted_qty": 8681,
+      "fill_rate": 0.14756364474138925,
+      "fees_ticks": 129.349,
+      "suppressed_decisions": 0,
+      "decisions": 9000,
+      "markouts": {
+        "buy_5": {
+          "mean_ticks": 0.5949764521193093,
+          "observed_qty": 637,
+          "censored_qty": 0
+        },
+        "buy_20": {
+          "mean_ticks": -0.29984301412872844,
+          "observed_qty": 637,
+          "censored_qty": 0
+        },
+        "sell_5": {
+          "mean_ticks": 0.6816770186335404,
+          "observed_qty": 644,
+          "censored_qty": 0
+        },
+        "sell_20": {
+          "mean_ticks": -0.4263322884012539,
+          "observed_qty": 638,
+          "censored_qty": 6
+        }
+      },
+      "by_side": {
+        "buy": {
+          "fills": 278,
+          "filled_qty": 637
+        },
+        "sell": {
+          "fills": 282,
+          "filled_qty": 644
+        }
+      },
+      "processed_events": 16380,
+      "latency_p50_ns": 523062.0,
+      "latency_p95_ns": 1491381.25,
+      "latency_p99_ns": 2330641.139999995,
+      "processing_events_per_second": 1509.5553390406742
+    }
+  ],
+  "profile_scope": "separate 10x replay with cProfile; not used for latency quantiles",
+  "bottleneck": {
+    "file": "engine.py",
+    "line": 31,
+    "function": "assert_invariants",
+    "self_seconds": 5.146647146,
+    "cumulative_seconds": 13.228422879
+  },
+  "remediation": "Maintain active-order indexes and running cash/position reconciliation totals; retain full historical reconciliation in tests or periodic audit. Re-measure before changing implementation."
+}
