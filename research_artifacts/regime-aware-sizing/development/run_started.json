@@ -1,0 +1,109 @@
+{
+  "split": "development",
+  "protocol_status": "frozen",
+  "git_head": "e547d1eb5cc94c1454fd8afbfd44706527bf5174",
+  "protocol_sha256": "fe58bb84ab858a2464ee48ac0b63b14d544d6847dfe5ee8bb1bdb747b1594771",
+  "algorithm": {
+    "sha256": "1ce6a700a92ef5ba5ca998edc49cc26b4e7ae9da7b01b0ce595e10e87fb4907d",
+    "files": {
+      "scripts/regime_scenarios.py": "6bdc5a9446ab60c44a40b78d71967772a64590a1bb83183d2f8e935e591cf9c8",
+      "scripts/regime_sizing.py": "cfd78a40136d92336b3b028e317c2fe73b5d08012b78211ac82b13e57a38c429",
+      "scripts/research_quote_sizing.py": "8cb4cb56e230941a5957e046a21c7299ae7ff27ccd8c3a3e595260fe8ba266e9",
+      "scripts/research_regime_sizing.py": "c5a3e019d701cb554eab3f205a2d16563cc0f59f9933eb4b548588e8eaa5c647"
+    }
+  },
+  "core": {
+    "sha256": "00f44d577ec43304d56b7cf902621f8db16214bd4d23af24ea48a2b2f083cb17",
+    "files": {
+      "src/yubi_mm/__init__.py": "69584111250c83beaef3fea1ed33547d86e545d55021c0c5443854ce52cd2a4c",
+      "src/yubi_mm/adapter.py": "c33ef2d82a477c4f136315aded7c1e63f04aa97c54599cc7bd866f31863f6bd6",
+      "src/yubi_mm/cli.py": "acfb5be768598d1b45ed9140da55663a99fee07429574b9a0ba11b49df3853fb",
+      "src/yubi_mm/engine.py": "a13d5b487ed75070f235ca21b8387e9415dccddfe7473fe8b7a38a04e3e175ae",
+      "src/yubi_mm/evaluation.py": "da519833c9cd110d786b03512947a1c2f2f4dc96d20f8dc9e5d3a0d3da0b5472",
+      "src/yubi_mm/model.py": "4f9a94c4850e3ae107ab8c6c204c026415a62c238dddb06547f52a78ced42765",
+      "src/yubi_mm/scenarios.py": "27a14158d529d843c55a7748b5aee28a599699844191d5ceb9b45bd9c087b638",
+      "src/yubi_mm/strategy.py": "2dea7330a0a9dbea3769d9c8adfbf37aaeb0e1acb8ae9b0f6560d50c768f810f",
+      "src/yubi_mm/volatility.py": "b119e6bf23e685b14789e101beb5ed1967acc60300ce1070c0c7fd3f22ed7af5"
+    }
+  },
+  "parameters": {
+    "gate": {
+      "window": 20,
+      "minimum": 8,
+      "imbalance": 0.65,
+      "persistence": 0.8
+    },
+    "profiles": {
+      "default": {
+        "limit": 20,
+        "size": 3,
+        "half_spread": 2,
+        "skew": 1,
+        "ack_latency": 2,
+        "cancel_latency": 3,
+        "stale_after": 12,
+        "fee_bps": 1,
+        "queue_ahead": 2,
+        "feature_window": 20,
+        "toxicity_bound": 5
+      },
+      "higher_fees": {
+        "limit": 20,
+        "size": 3,
+        "half_spread": 2,
+        "skew": 1,
+        "ack_latency": 2,
+        "cancel_latency": 3,
+        "stale_after": 12,
+        "fee_bps": 3,
+        "queue_ahead": 2,
+        "feature_window": 20,
+        "toxicity_bound": 5
+      },
+      "slower_acks": {
+        "limit": 20,
+        "size": 3,
+        "half_spread": 2,
+        "skew": 1,
+        "ack_latency": 4,
+        "cancel_latency": 6,
+        "stale_after": 12,
+        "fee_bps": 1,
+        "queue_ahead": 2,
+        "feature_window": 20,
+        "toxicity_bound": 5
+      }
+    },
+    "steps": 300
+  },
+  "parameter_sha256": "00f719c31575dccc407e74b335a79dca8c91642e1fa579e9dcca0742a38a58e4",
+  "seeds": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911
+  ],
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "cpu_count": 8,
+  "python": "3.14.6",
+  "uncertainty_unit": "independent seed block; equal weight across included scenario/profile cells; profiles are not independent replicates",
+  "markouts": "quantity-weighted side*(first received accepted mid at/after fill time+horizon-fill price), fee exclusive; unavailable tails censored",
+  "timing_scope": "wall time includes core/targeted tests, sequential replay, metrics and aggregation; excludes result serialization",
+  "numeric_policy": "strict >0 win and <0 loss; no statistical or economic deadband",
+  "selection_criteria": {
+    "beats_always": "Lower95%CI equal-weight per-seed aggregate gated-minus-always PnL >0 AND at least20/32 positive seed blocks",
+    "beats_fixed": "Lower95%CI aggregate gated-minus-fixed PnL >0 AND at least20/32 positive seed blocks",
+    "not_single_scenario": "Non-sweep aggregate (exclude sweep and randomized_sweep) lower95%CI againstfixed >0 AND each leave-one-scenario-out mean againstfixed >0",
+    "drawdown_protection": "For BOTH sweep and randomized_sweep, separately in EACH profile: fixed_mean_DD-always_mean_DD >0 AND fixed_mean_DD-gated_mean_DD >0 AND their ratio >=.25. Nonpositive baseline protection denominator fails this criterion.",
+    "safety": "No risk breaches; core and targeted tests pass"
+  }
+}
