@@ -16,3 +16,7 @@ evaluate:
 
 sample:
 	$(PYTHON) -m yubi_mm.cli sample --steps 100 --output data/sample
+
+.PHONY: verify
+verify:
+	$(PYTHON) scripts/verify.py

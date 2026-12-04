@@ -31,3 +31,9 @@ Additional real review corrections: reject backward incremental replay; reject n
 ## Evidence and limitations
 
 Run `make test` to reproduce the regression suite. `artifacts/heldout/evaluation.json` and `artifacts/benchmark/benchmark.json` record measured metrics, source SHA256 and config SHA256. Per-event timing includes full invariant checks. No generated result, deployment, public repository, submission or acknowledgment is asserted without observed evidence. Container execution is unverified: Docker CLI exists, but the daemon was not running even after an authorized unsandboxed check. Runtime tests and clean exported checkout verification use the standard-library path.
+
+## December 5 readiness continuation
+
+The primary session added `scripts/verify.py` and `make verify` to repeat exact-commit clean-clone verification and generate ignored local handoff artifacts. Tests were delegated to the existing tests agent. Runtime source and trading parameters were unchanged, so prior measured source fingerprints remain applicable. Docker was retried outside the sandbox and still reported an unavailable daemon; no container result was invented. The user supplied Vivek Vattem and 23BCE0941 and said the repository would be updated later; those identity fields were populated while repository/coordinator details remain placeholders. No remote operation or submission was performed.
+
+The expanded 46-test suite passed through both unittest and pytest. Integration review caught that the existing Docker ignore rule excluded all `artifacts/`, while the new readiness tests intentionally validate the versioned evidence. The ignore rule now excludes only generated local verification/sample outputs, retaining recorded evidence in the image build context. Docker remains unexecuted because its daemon is unavailable.

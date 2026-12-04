@@ -1,7 +1,7 @@
 # Problem 3 — Adversarial Market-Making Agent
 
-Candidate: [FULL NAME] · Roll number: [ROLL NUMBER]  
-Institution: VIT Vellore · Repository: [REVIEWER-ACCESSIBLE URL]  
+Candidate: Vivek Vattem · Roll number: 23BCE0941
+Institution: VIT Vellore · Repository: [REVIEWER-ACCESSIBLE URL]
 Submitted SHA: authoritative full frozen SHA in the coordinator message; this tracked report cannot embed its own containing commit hash. Official PDF/template was unavailable; section order follows the supplied instructions and needs verification.
 
 ## 1. Problem Definition
@@ -22,7 +22,7 @@ A local adapter feeds a deterministic heap ordered by timestamp, external-before
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Thirty-six tests pass through unittest and pytest. Coverage includes duplicate fills, overfills, cash/position conservation, partial cancellation fills, cancel-before-ack, same-time races, worst-case pending exposure, no crossed pending replacements, stale/gap recovery, bursts, malformed inputs, deterministic replay and future-perturbation causality. Cancellation retains exposure through acknowledgment. Invalid input batches fail transactionally. Timers are required during silent feeds. Final inventory is marked without forced liquidation.
+Forty-six tests pass through unittest and pytest. Coverage includes duplicate fills, overfills, cash/position conservation, partial cancellation fills, cancel-before-ack, same-time races, worst-case pending exposure, no crossed pending replacements, stale/gap recovery, bursts, malformed inputs, deterministic replay and future-perturbation causality. Cancellation retains exposure through acknowledgment. Invalid input batches fail transactionally. Timers are required during silent feeds. Final inventory is marked without forced liquidation.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 

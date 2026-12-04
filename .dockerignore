@@ -2,5 +2,6 @@
 .venv
 __pycache__
 .pytest_cache
-artifacts
+artifacts/local-verification
+artifacts/sample_result.json
 .DS_Store

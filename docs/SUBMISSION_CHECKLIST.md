@@ -7,7 +7,8 @@ The official PDF was not attached. Requirements below come from the two user-pas
 - [x] Held-out/stress evaluation, paired differences and 10× profile artifacts (see EVALUATION.md).
 - [x] Real AI flaw, reproduction, correction and regression recorded.
 - [ ] Obtain official PDF; verify header, eight sections, rubric and word limit against it.
-- [ ] Supply candidate full name, roll number, repository URL, assigned coordinator and channel.
+- [x] Candidate identity supplied: Vivek Vattem, 23BCE0941, VIT Vellore.
+- [ ] User will add repository URL later; assigned coordinator and channel are still pending.
 - [ ] Confirm exact cutoff. The supplied plan says the PDF says Sunday 5:00 PM IST; Sunday December 6, 2026 is inferred from client Friday December 4. This is unverified.
 - [ ] Obtain official feeds, sample messages, fees, position limits, scoring and latency rules; add contract tests before compatibility claims.
 - [ ] Start Docker daemon and time clean cold image build + run. Digest verified; execution unverified.
@@ -21,8 +22,8 @@ Planned internal targets from supplied text (IST): Dec 5 morning engine; evening
 
 To: [ASSIGNED COORDINATOR / CHANNEL]
 
-Full name: [CANDIDATE FULL NAME]
-Roll number: [ROLL NUMBER]
+Full name: Vivek Vattem
+Roll number: 23BCE0941
 Institution: VIT Vellore
 Problem: Problem 3 — Adversarial Market-Making Agent
 Repository: [REVIEWER-ACCESSIBLE REPOSITORY URL]
@@ -39,4 +40,6 @@ Acknowledgment: [NOT RECEIVED]
 
 A local implementation commit is not a remotely verified submission. Use `git status --short`, `git rev-parse HEAD`, and `git archive HEAD | tar -x -C /tmp/clean-yubi` followed by `make -C /tmp/clean-yubi run` for exact local verification. Keep commands and results outside the report commit if recording its own SHA. Do not substitute a parent commit or source hash for the authoritative frozen SHA. Timings below are machine-specific and do not prove a cold Docker build under three minutes.
 
-Report length: 625 whitespace-delimited words including header and section titles (limit 800). Final test suite: 36 tests pass via unittest and pytest. Exact local commit and clean-run elapsed time are recorded in the final handoff outside the tracked report.
+Report length: 624 whitespace-delimited words including header and section titles (limit 800). Final test suite: 46 tests pass via unittest and pytest. Exact local commit and clean-run elapsed time are recorded in the final handoff outside the tracked report.
+
+Run `make verify` after committing intended changes. It creates a local source archive and `coordinator-draft.txt` with Vivek Vattem, 23BCE0941 and the verified exact local SHA. These files live in ignored `artifacts/local-verification/` and must be regenerated after any new commit. They are local preparation only: remote reviewer access, official rules/deadline and sending remain pending.

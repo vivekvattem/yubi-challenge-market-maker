@@ -33,4 +33,12 @@ docker run --rm yubi-mm
 
 The Docker base is pinned to a registry-verified Python image digest. Container execution was not verified because the local daemon was unavailable. No dependencies need network access during the container build beyond the base image pull.
 
-The official PDF, venue schemas, sample messages, fees, limits, deadline confirmation and coordinator details were not supplied. `adapter.py` supports only the documented local JSONL format. Official integration requires sample-message contract tests before any compatibility claim. Candidate and repository placeholders are in `SUBMISSION.md`; no remote publication or submission is performed.
+The official PDF, venue schemas, sample messages, fees, limits, deadline confirmation and coordinator details were not supplied. `adapter.py` supports only the documented local JSONL format. Official integration requires sample-message contract tests before any compatibility claim. Candidate identity is populated in `SUBMISSION.md`; repository/coordinator placeholders remain; no remote publication or submission is performed.
+
+Verify an exact committed checkout and prepare a local handoff bundle:
+
+```sh
+make verify
+```
+
+Requires Git, Make and Python. Commit intended changes first: verification rejects a dirty checkout. It checks source/config fingerprints against all four recorded evidence files and the report section order/word limit, clones the exact local SHA, times `make run`, and checks that the clone stays clean. Outputs are ignored under `artifacts/local-verification/`: `verification.json`, `make-run.log`, a SHA-named source archive, and `coordinator-draft.txt` with the exact local commit. The evidence/commit distinction avoids the report's self-referential SHA problem. This command does not verify Docker, remote access or the official deadline; the draft retains missing coordinator/repository placeholders and is never sent automatically.
