@@ -16,6 +16,7 @@ from pathlib import Path
 from .engine import Engine
 from .model import Config, POLICIES, SCENARIOS
 from .scenarios import generate
+from .volatility import GJRParameters
 
 
 def percentile(values, quantile):
@@ -100,6 +101,7 @@ def _metadata():
         'processor': platform.processor(),
         'python': platform.python_version(),
         'source_sha256': _source_digest(),
+        'gjr_parameters': asdict(GJRParameters()),
         'timing_scope': 'event heap pop, handlers, quote decisions, full invariant checks and equity recording; excludes input validation, initial heap loading, feature feed generation, evaluation and I/O',
         'units': 'prices/PnL/markouts in ticks; quantity in lots; timestamps/horizons in synthetic time units',
         'markout_convention': 'quantity-weighted side*(future_mid-fill_price), fee exclusive; first received accepted book snapshot at or after fill.ts+horizon; unavailable tail censored; gaps can extend effective horizon',
@@ -110,14 +112,17 @@ def _paired(rows, seeds):
     """Paired seed means; Student-t 95% intervals for n=8, exploratory small sample."""
     indexed = {(r['scenario'], r['seed'], r['policy']): r for r in rows}
     results = []
+    comparisons = [('toxicity', 'fixed'), ('toxicity', 'inventory')]
+    if 'gjr_garch' in POLICIES:
+        comparisons.extend(('gjr_garch', baseline) for baseline in ('fixed', 'inventory', 'toxicity'))
     for scenario in SCENARIOS:
-        for baseline in ('fixed', 'inventory'):
+        for policy, baseline in comparisons:
             for metric in ('net_pnl_ticks', 'worst_drawdown_ticks', 'filled_qty', 'fill_rate'):
-                diffs = [indexed[(scenario, seed, 'toxicity')][metric] - indexed[(scenario, seed, baseline)][metric] for seed in seeds]
+                diffs = [indexed[(scenario, seed, policy)][metric] - indexed[(scenario, seed, baseline)][metric] for seed in seeds]
                 mean = statistics.mean(diffs)
                 # For other sample sizes report uncertainty descriptively, without an uncalibrated CI.
                 half = 2.364624251 * statistics.stdev(diffs) / math.sqrt(8) if len(diffs) == 8 else None
-                results.append({'scenario': scenario, 'comparison': f'toxicity-minus-{baseline}', 'metric': metric, 'n': len(diffs), 'mean_difference': mean,
+                results.append({'scenario': scenario, 'comparison': f'{policy}-minus-{baseline}', 'metric': metric, 'n': len(diffs), 'mean_difference': mean,
                                 'seed_differences': diffs,
                                 'ci95_low': mean - half if half is not None else None,
                                 'ci95_high': mean + half if half is not None else None,
@@ -160,22 +165,24 @@ def evaluate(output_dir, seeds=range(100, 108), steps=300, config=None):
     return report
 
 
-def benchmark(output_dir, steps=300, config=None):
+def benchmark(output_dir, steps=300, config=None, policy='toxicity'):
     """Measure unprofiled 1x/10x workloads, then profile a separate 10x replay."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     config = config or Config()
+    if policy not in POLICIES:
+        raise ValueError('unknown benchmark policy')
     rows = []
     for scale in (1, 10):
         events = generate(701, 'informed', steps * scale)
         start = time.perf_counter()
-        engine = Engine('toxicity', config).run(events)
+        engine = Engine(policy, config).run(events)
         elapsed = time.perf_counter() - start
         rows.append({'scale': scale, 'external_events': len(events), 'elapsed_seconds': elapsed,
                      'end_to_end_events_per_second': len(events) / elapsed, **metrics(engine)})
     events = generate(701, 'informed', steps * 10)
     profiler = cProfile.Profile()
-    profiler.runcall(Engine('toxicity', config).run, events)
+    profiler.runcall(Engine(policy, config).run, events)
     profiler.dump_stats(str(destination / 'profile_10x.prof'))
     stats = pstats.Stats(profiler)
     candidates = [(key, value) for key, value in stats.stats.items() if '/yubi_mm/' in key[0] and key[2] != 'run']
@@ -183,7 +190,7 @@ def benchmark(output_dir, steps=300, config=None):
     stream = io.StringIO()
     pstats.Stats(profiler, stream=stream).sort_stats('tottime').print_stats(25)
     (destination / 'profile_10x.txt').write_text(stream.getvalue())
-    report = {'metadata': _metadata(), 'policy': 'toxicity', 'scenario': 'informed', 'seed': 701,
+    report = {'metadata': _metadata(), 'policy': policy, 'scenario': 'informed', 'seed': 701,
               'config': asdict(config), 'config_sha256': hashlib.sha256(json.dumps(asdict(config), sort_keys=True).encode()).hexdigest(), 'workloads': rows,
               'profile_scope': 'separate 10x replay with cProfile; not used for latency quantiles',
               'bottleneck': {'file': Path(key[0]).name, 'line': key[1], 'function': key[2], 'self_seconds': value[2], 'cumulative_seconds': value[3]},

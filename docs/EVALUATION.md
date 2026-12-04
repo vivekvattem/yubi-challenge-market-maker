@@ -2,7 +2,7 @@
 
 ## Experiment protocol
 
-All results are synthetic and apply only to the specified simulator. No official feed or tournament adapter was supplied. Defaults were hand selected for implementation, not optimized by held-out performance. Development smoke checks use seeds 1–2, then configuration is frozen. Held-out seeds 100–107 run all six scenarios and three policies, each on the same generated feed with identical fees, latency, limits and queue assumptions. Independent stress seeds 200–203 use ack5/cancel10, fee3bps and queue-ahead5. Stress varies environment parameters, not the policy in response to outcomes. There is no classifier or fitted label, and no inference of real-market profitability.
+All results are synthetic and apply only to the specified simulator. No official feed or tournament adapter was supplied. Defaults were hand selected for implementation, not optimized by held-out performance. Development smoke checks use seeds 1–2, then configuration is frozen. Held-out seeds 100–107 run all six scenarios and four policies, each on the same generated feed with identical fees, latency, limits and queue assumptions. Independent stress seeds 200–203 use ack5/cancel10, fee3bps and queue-ahead5. Stress varies environment parameters, not the policy in response to outcomes. There is no classifier or fitted label, and no inference of real-market profitability.
 
 Reproduce recorded experiments:
 
@@ -15,6 +15,7 @@ evaluate('artifacts/heldout', seeds=range(100,108), steps=300)
 evaluate('artifacts/stress', seeds=range(200,204), steps=300,
          config=Config(ack_latency=5,cancel_latency=10,fee_bps=3,queue_ahead=5))
 benchmark('artifacts/benchmark', steps=300)
+benchmark('artifacts/benchmark-garch', steps=300, policy='gjr_garch')
 PY
 ```
 
@@ -30,7 +31,7 @@ Paired differences are per-seed toxicity minus baseline. Eight held-out seeds us
 
 ## Recorded held-out results
 
-300 steps, 900 external events/run; 144 held-out replays. Mean net P&L in ticks:
+300 steps, 900 external events/run; 192 evaluation replays. Mean net P&L in ticks:
 
 | Scenario | Fixed | Inventory | Toxicity | Toxicity − inventory (95% CI) | Lost lots vs inventory |
 |---|---:|---:|---:|---:|---:|
@@ -62,15 +63,21 @@ Benchmark machine: macOS 26.5.2, arm64, Python 3.14.6. Workload: informed flow, 
 
 | Scale | External / all events | Wall seconds | p50 / p95 / p99 (µs) | External events/s (wall) |
 |---|---:|---:|---:|---:|
-| 1× | 900 / 1653 | 0.118637 | 61.000 / 159.533 / 211.215 | 7586 |
-| 10× | 9000 / 16380 | 10.866271 | 523.062 / 1491.381 / 2330.641 | 828 |
+| 1× | 900 / 1653 | 0.122610 | 63.084 / 163.475 / 210.060 | 7340 |
+| 10× | 9000 / 16380 | 14.520693 | 601.938 / 2388.396 / 4954.444 | 620 |
 
-Measured 10× bottleneck: `assert_invariants` in `engine.py`, 5.147s own time and 13.228s cumulative in the separate profile. Full historical order/fill reconciliation and repeated historical order scans produce superlinear scaling. A 10× feed takes roughly 92× wall time here. Remediation: index active orders and maintain incremental conserved totals; retain full reconciliation in tests or periodic audits, then remeasure. Optimization was not applied without a second measured experiment. No hard realtime or production capacity claim is made.
+Measured 10× bottleneck: `assert_invariants` in `engine.py`, 5.212s own time and 13.323s cumulative in the separate profile. Full historical order/fill reconciliation and repeated historical order scans produce superlinear scaling. A 10× feed takes roughly 118× wall time here. Remediation: index active orders and maintain incremental conserved totals; retain full reconciliation in tests or periodic audits, then remeasure. Optimization was not applied without a second measured experiment. No hard realtime or production capacity claim is made.
 
 ## Reproducibility and rubric limits
 
-Tests check deterministic decisions and accounting, rather than nondeterministic timer values. Evidence records source SHA256 `5cf8ae135cbc89b428fe82507021e5cd89a3bc4ef86e22bd9f6f30929340bc45` and full config hashes. This source fingerprint is not the submitted Git SHA. The 35% invariants rubric is supported by accounting/race/causality tests; 25% engineering by adapter separation, reproducible scripts and profiling; 20% quantitative performance by paired synthetic results including negative outcomes; 20% technical defense by lifecycle assumptions, lost fills, measured limits and the real AI audit. These weights come from the supplied plan and await PDF verification.
+Tests check deterministic decisions and accounting, rather than nondeterministic timer values. Evidence records source SHA256 `df0ebdabd53133d965964dc9b46eb258f4cf5407e43b3bb6200e8d34aa3427a3` and full config hashes. This source fingerprint is not the submitted Git SHA. The 35% invariants rubric is supported by accounting/race/causality tests; 25% engineering by adapter separation, reproducible scripts and profiling; 20% quantitative performance by paired synthetic results including negative outcomes; 20% technical defense by lifecycle assumptions, lost fills, measured limits and the real AI audit. These weights come from the supplied plan and await PDF verification.
 
 The full archive/clean-run timing is recorded separately at final verification. Docker cold pull/build/run remains unverified because the daemon was unavailable. Runtime uses no install or download, and optional full evaluation/benchmarking is outside `make run`.
 
 Repeat final verification with `make verify` after committing intended changes. It validates the evidence fingerprints and report, clones the exact local HEAD, times the sample/test command, verifies clean status, and writes ignored JSON/log/archive/draft artifacts under `artifacts/local-verification/`. These artifacts identify the containing commit outside its tracked documents. Runtime source and experiment configuration were unchanged by the readiness continuation.
+
+## GJR-GARCH follow-up
+
+The user requested adapting prior VCFA/Veyra work after the baseline study. A fourth fixed-parameter GJR policy is evaluated on the same feeds. These are reused seeds, so the GJR comparison is exploratory rather than a fresh confirmatory holdout. There was no parameter search. The original three policies are unchanged and the default remains toxicity. The paired JSON includes GJR-minus-fixed/inventory/toxicity comparisons. [GARCH.md](GARCH.md) documents recurrence, parameter provenance, tick units, sampling/warmup/reset semantics and comparison limits. Independent GJR benchmark/profile artifacts are in `artifacts/benchmark-garch/`. Single-run timing on a shared machine cannot isolate estimator overhead.
+
+GJR-minus-toxicity informed-flow net P&L difference is −0.5275625 ticks, exploratory paired 95% interval [−16.9230431, 15.8679181]. Other five scenarios produce identical economics. Informed stress GJR is also worse; no performance advantage is established. Exact results, drawdown and markouts remain in the per-seed JSON. Latest baseline timing is from a single run on the same shared host; observed scheduling noise is not evidence of a code regression.

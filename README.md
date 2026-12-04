@@ -1,6 +1,6 @@
 # Yubi Problem 3 — Adversarial Market-Making Agent
 
-A deterministic **synthetic research simulator**, with fixed-spread, inventory-skew and toxicity-aware policies. No live trading or official tournament compatibility. Profitability is measured, not assumed.
+A deterministic **synthetic research simulator**, with fixed-spread, inventory-skew, toxicity-aware and experimental GJR-GARCH policies. No live trading or official tournament compatibility. Profitability is measured, not assumed.
 
 From the repository root, with Python 3.11+ and Make:
 
@@ -12,7 +12,7 @@ This requires no downloads or third-party runtime dependencies. It runs the regr
 
 ```sh
 make test
-make evaluate  # 8 held-out seeds × 6 scenarios × 3 policies
+make evaluate  # 8 held-out seeds × 6 scenarios × 4 policies
 make bench     # separate 1× / 10× timing and cProfile; slower, optional
 PYTHONPATH=src python3 -m yubi_mm.cli run --scenario informed --policy inventory --seed 100
 PYTHONPATH=src python3 -m yubi_mm.cli evaluate --config configs/stress.json --output artifacts/custom-stress
@@ -31,9 +31,9 @@ docker build -t yubi-mm .
 docker run --rm yubi-mm
 ```
 
-The Docker base is pinned to a registry-verified Python image digest. Container execution was not verified because the local daemon was unavailable. No dependencies need network access during the container build beyond the base image pull.
+The Docker base is pinned to a registry-verified Python image digest. Local container execution was not verified because the daemon was unavailable. The repository’s GitHub Actions container job reports remote build/run validation separately. No dependencies need network access during the container build beyond the base image pull.
 
-The official PDF, venue schemas, sample messages, fees, limits, deadline confirmation and coordinator details were not supplied. `adapter.py` supports only the documented local JSONL format. Official integration requires sample-message contract tests before any compatibility claim. Candidate identity is populated in `SUBMISSION.md`; repository/coordinator placeholders remain; no remote publication or submission is performed.
+The official PDF, venue schemas, sample messages, fees, limits, deadline confirmation and coordinator details were not supplied. `adapter.py` supports only the documented local JSONL format. Official integration requires sample-message contract tests before any compatibility claim. Candidate identity is populated in `SUBMISSION.md`; the public repository is https://github.com/vivekvattem/yubi-challenge-market-maker. Coordinator details remain pending; no coordinator submission is performed.
 
 Verify an exact committed checkout and prepare a local handoff bundle:
 
@@ -41,4 +41,6 @@ Verify an exact committed checkout and prepare a local handoff bundle:
 make verify
 ```
 
-Requires Git, Make and Python. Commit intended changes first: verification rejects a dirty checkout. It checks source/config fingerprints against all four recorded evidence files and the report section order/word limit, clones the exact local SHA, times `make run`, and checks that the clone stays clean. Outputs are ignored under `artifacts/local-verification/`: `verification.json`, `make-run.log`, a SHA-named source archive, and `coordinator-draft.txt` with the exact local commit. The evidence/commit distinction avoids the report's self-referential SHA problem. This command does not verify Docker, remote access or the official deadline; the draft retains missing coordinator/repository placeholders and is never sent automatically.
+Requires Git, Make and Python. Commit intended changes first: verification rejects a dirty checkout. It checks source/config fingerprints against all five recorded evidence files and the report section order/word limit, clones the exact local SHA, times `make run`, and checks that the clone stays clean. Outputs are ignored under `artifacts/local-verification/`: `verification.json`, `make-run.log`, a SHA-named source archive, and `coordinator-draft.txt` with the exact local commit. The evidence/commit distinction avoids the report's self-referential SHA problem. This command does not verify Docker, remote access or the official deadline; the draft retains missing coordinator/repository placeholders and is never sent automatically.
+
+The experimental `--policy gjr_garch` adapts the recurrence from prior VCFA/Veyra work without fitting inside the runtime. See [GARCH assumptions and comparison](docs/GARCH.md). GitHub Actions checks clean-clone reproduction on Python 3.11/3.14 and builds/runs the pinned Docker image. Workflow results must be verified after push; adding the workflow alone does not establish a pass.

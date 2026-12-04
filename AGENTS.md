@@ -10,4 +10,4 @@ One synchronous state writer. Integer ticks/lots and integer cash subunits (1000
 make run; make test; make bench. Runtime uses Python standard library only. Tests use unittest and also work with pytest.
 
 ## Audit and freeze
-Record actual tools, errors and corrective regression tests in docs/AI_AUDIT.md. Never invent results. No public repository, access changes, submission push or messages. Identity/coordinator placeholders remain until supplied. Exact commit SHA belongs in external handoff; never claim a report contains its own commit hash.
+Record actual tools, errors and corrective regression tests in docs/AI_AUDIT.md. Never invent results. No new public repository, access changes, or coordinator messages without authorization. The user explicitly authorized pushing this implementation to main of https://github.com/vivekvattem/yubi-challenge-market-maker on December 5, 2026; this does not authorize sending a coordinator submission. Identity/coordinator placeholders remain until supplied. Exact commit SHA belongs in external handoff; never claim a report contains its own commit hash.

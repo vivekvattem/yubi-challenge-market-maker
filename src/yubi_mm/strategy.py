@@ -23,7 +23,7 @@ def quotes(policy: str, state: State, cfg: Config) -> list[tuple[int, int, int]]
     result = []
     for side in (1, -1):
         width, size = cfg.half_spread, cfg.size
-        if policy == 'toxicity':
+        if policy in ('toxicity', 'gjr_garch'):
             width += min(cfg.toxicity_bound, int(state.volatility))
             # Buy aggressors endanger our ask; sell aggressors endanger our bid.
             if side * state.imbalance < -0.2:

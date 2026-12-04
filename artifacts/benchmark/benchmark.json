@@ -4,7 +4,16 @@
     "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
     "processor": "arm",
     "python": "3.14.6",
-    "source_sha256": "5cf8ae135cbc89b428fe82507021e5cd89a3bc4ef86e22bd9f6f30929340bc45",
+    "source_sha256": "df0ebdabd53133d965964dc9b46eb258f4cf5407e43b3bb6200e8d34aa3427a3",
+    "gjr_parameters": {
+      "omega": 0.02,
+      "alpha": 0.08,
+      "gamma": 0.08,
+      "beta": 0.84,
+      "interval": 5,
+      "warmup": 20,
+      "max_variance": 25.0
+    },
     "timing_scope": "event heap pop, handlers, quote decisions, full invariant checks and equity recording; excludes input validation, initial heap loading, feature feed generation, evaluation and I/O",
     "units": "prices/PnL/markouts in ticks; quantity in lots; timestamps/horizons in synthetic time units",
     "markout_convention": "quantity-weighted side*(future_mid-fill_price), fee exclusive; first received accepted book snapshot at or after fill.ts+horizon; unavailable tail censored; gaps can extend effective horizon"
@@ -30,8 +39,8 @@
     {
       "scale": 1,
       "external_events": 900,
-      "elapsed_seconds": 0.1186367500340566,
-      "end_to_end_events_per_second": 7586.182188416662,
+      "elapsed_seconds": 0.12261012499220669,
+      "end_to_end_events_per_second": 7340.339960155864,
       "net_pnl_ticks": -73.5428,
       "worst_drawdown_ticks": 97.9603,
       "peak_inventory_lots": 6,
@@ -77,16 +86,16 @@
         }
       },
       "processed_events": 1653,
-      "latency_p50_ns": 61000.0,
-      "latency_p95_ns": 159533.19999999998,
-      "latency_p99_ns": 211215.00000000003,
-      "processing_events_per_second": 14056.34966939389
+      "latency_p50_ns": 63084.0,
+      "latency_p95_ns": 163474.79999999973,
+      "latency_p99_ns": 210060.0,
+      "processing_events_per_second": 13609.212572442506
     },
     {
       "scale": 10,
       "external_events": 9000,
-      "elapsed_seconds": 10.866270541911945,
-      "end_to_end_events_per_second": 828.25105129551,
+      "elapsed_seconds": 14.520693499944173,
+      "end_to_end_events_per_second": 619.8051077956161,
       "net_pnl_ticks": -1356.349,
       "worst_drawdown_ticks": 1376.9565,
       "peak_inventory_lots": 8,
@@ -132,19 +141,19 @@
         }
       },
       "processed_events": 16380,
-      "latency_p50_ns": 523062.0,
-      "latency_p95_ns": 1491381.25,
-      "latency_p99_ns": 2330641.139999995,
-      "processing_events_per_second": 1509.5553390406742
+      "latency_p50_ns": 601937.5,
+      "latency_p95_ns": 2388395.8499999996,
+      "latency_p99_ns": 4954444.429999995,
+      "processing_events_per_second": 1129.488328604262
     }
   ],
   "profile_scope": "separate 10x replay with cProfile; not used for latency quantiles",
   "bottleneck": {
     "file": "engine.py",
-    "line": 31,
+    "line": 33,
     "function": "assert_invariants",
-    "self_seconds": 5.146647146,
-    "cumulative_seconds": 13.228422879
+    "self_seconds": 5.211661118,
+    "cumulative_seconds": 13.323352927
   },
   "remediation": "Maintain active-order indexes and running cash/position reconciliation totals; retain full historical reconciliation in tests or periodic audit. Re-measure before changing implementation."
 }

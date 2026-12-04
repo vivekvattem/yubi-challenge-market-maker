@@ -25,7 +25,7 @@ def main():
         evaluate(out, steps=args.steps, config=config)
     elif args.command == 'bench':
         from .evaluation import benchmark
-        benchmark(out, steps=args.steps, config=config)
+        benchmark(out, steps=args.steps, config=config, policy=args.policy)
     else:
         events = read_jsonl(args.input) if args.input else generate(args.seed, args.scenario, args.steps)
         if args.command == 'sample':

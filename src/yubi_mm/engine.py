@@ -3,6 +3,7 @@ import time
 from collections import deque
 from .model import Config, Event, Ledger, Order
 from .strategy import State, quotes
+from .volatility import GJRForecast
 
 class Engine:
     def __init__(self, policy='fixed', config=None):
@@ -24,6 +25,7 @@ class Engine:
         self.submitted_qty = 0
         self.suppressed = 0
         self.breaches = 0
+        self.gjr = GJRForecast() if policy == 'gjr_garch' else None
 
     def exposure(self, side):
         return sum(o.remaining for o in self.orders.values() if o.side == side and o.status in ('pending', 'live'))
@@ -69,6 +71,8 @@ class Engine:
     def _decide(self):
         changes = [abs(b - a) / 2 for a, b in zip(self.mids, list(self.mids)[1:])]
         vol = sum(changes) / len(changes) if changes else 0.0
+        if self.gjr is not None:
+            vol = self.gjr.forecast(vol)
         total = sum(abs(x) for x in self.flow)
         imbalance = sum(self.flow) / total if total else 0.0
         fresh = self.now - self.book_ts <= self.config.stale_after
@@ -91,6 +95,8 @@ class Engine:
                 self.bid, self.ask, self.book_ts = event.bid, event.ask, source_ts
                 self.mids.append(self.bid + self.ask)
                 self.mid_history.append((self.now, self.bid + self.ask))
+                if self.gjr is not None:
+                    self.gjr.observe(source_ts, self.bid + self.ask)
         elif event.kind == 'trade':
             self.flow.append(event.side * event.qty)
             available = event.qty

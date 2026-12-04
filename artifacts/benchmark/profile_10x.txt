@@ -1,33 +1,33 @@
-         82884933 function calls in 24.738 seconds
+         82884933 function calls in 24.869 seconds
 
    Ordered by: internal time
    List reduced from 39 to 25 due to restriction <25>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-    16380    5.147    0.000   13.228    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:31(assert_invariants)
-     9000    5.113    0.001   11.237    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:69(_decide)
- 34278901    3.802    0.000    3.802    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:84(<genexpr>)
- 31090623    3.175    0.000    3.175    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:39(<genexpr>)
-    64389    2.933    0.000    2.933    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:29(<genexpr>)
-    96303    1.249    0.000    5.273    0.000 {built-in method builtins.sum}
-     3787    0.921    0.000    2.105    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:52(submit)
-  7165548    0.857    0.000    0.857    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:60(<genexpr>)
-  4523730    0.635    0.000    0.635    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:41(<genexpr>)
-  4523730    0.391    0.000    0.391    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:40(<genexpr>)
-     4365    0.119    0.000    0.119    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:97(<genexpr>)
-        1    0.067    0.067   24.755   24.755 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:110(run)
-   188410    0.048    0.000    0.064    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:72(<genexpr>)
-    16380    0.038    0.000    0.038    0.000 {built-in method _heapq.heappop}
-     9000    0.036    0.000    0.049    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/strategy.py:15(quotes)
-   355791    0.035    0.000    0.035    0.000 {built-in method builtins.abs}
-    36547    0.033    0.000    3.000    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:28(exposure)
-   103094    0.020    0.000    0.020    0.000 {method 'values' of 'dict' objects}
+    16380    5.212    0.000   13.323    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:33(assert_invariants)
+     9000    5.136    0.001   11.271    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:71(_decide)
+ 34278901    3.870    0.000    3.870    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:88(<genexpr>)
+ 31090623    3.224    0.000    3.224    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:41(<genexpr>)
+    64389    2.904    0.000    2.904    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:31(<genexpr>)
+    96303    1.227    0.000    5.241    0.000 {built-in method builtins.sum}
+     3787    0.890    0.000    2.061    0.001 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:54(submit)
+  7165548    0.854    0.000    0.854    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:62(<genexpr>)
+  4523730    0.649    0.000    0.649    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:43(<genexpr>)
+  4523730    0.401    0.000    0.401    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:42(<genexpr>)
+     4365    0.119    0.000    0.119    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:103(<genexpr>)
+        1    0.063    0.063   24.884   24.884 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:116(run)
+   188410    0.044    0.000    0.060    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:76(<genexpr>)
+    16380    0.041    0.000    0.041    0.000 {built-in method _heapq.heappop}
+   355791    0.034    0.000    0.034    0.000 {built-in method builtins.abs}
+     9000    0.031    0.000    0.044    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/strategy.py:15(quotes)
+    36547    0.031    0.000    2.966    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:30(exposure)
+   103094    0.019    0.000    0.019    0.000 {method 'values' of 'dict' objects}
     72320    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
-     9000    0.014    0.000    0.023    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/model.py:18(validate)
-     9000    0.013    0.000    0.144    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:87(_external)
-    38927    0.012    0.000    0.012    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:81(<genexpr>)
+     9000    0.013    0.000    0.023    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/model.py:18(validate)
+     9000    0.012    0.000    0.147    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:91(_external)
+    16380    0.011    0.000    0.011    0.000 {built-in method _heapq.heappush}
+    38927    0.011    0.000    0.011    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/engine.py:85(<genexpr>)
     54586    0.010    0.000    0.010    0.000 {built-in method builtins.min}
-    72000    0.010    0.000    0.010    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/model.py:19(<genexpr>)
-    16380    0.007    0.000    0.007    0.000 {built-in method _heapq.heappush}
+    72000    0.009    0.000    0.009    0.000 /Users/vivekvattem/Desktop/yubi/src/yubi_mm/model.py:19(<genexpr>)
 
 

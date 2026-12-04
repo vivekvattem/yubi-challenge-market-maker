@@ -26,6 +26,7 @@ def verify_evidence(root):
     fingerprint = digest.hexdigest()
     paths = [root / f'artifacts/{split}/evaluation.json' for split in ('development', 'heldout', 'stress')]
     paths.append(root / 'artifacts/benchmark/benchmark.json')
+    paths.append(root / 'artifacts/benchmark-garch/benchmark.json')
     for path in paths:
         data = json.loads(path.read_text())
         if data['metadata']['source_sha256'] != fingerprint:

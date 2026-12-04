@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-POLICIES = ('fixed', 'inventory', 'toxicity')
+POLICIES = ('fixed', 'inventory', 'toxicity', 'gjr_garch')
 SCENARIOS = ('normal', 'informed', 'sweep', 'wide', 'stale', 'race')
 
 @dataclass(frozen=True)

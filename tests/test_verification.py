@@ -25,7 +25,7 @@ class EvidenceVerificationTests(unittest.TestCase):
         shutil.copyfile(ROOT / 'SUBMISSION.md', self.root / 'SUBMISSION.md')
         self.evidence_paths = []
         for split, filename in [('development', 'evaluation.json'), ('heldout', 'evaluation.json'),
-                                ('stress', 'evaluation.json'), ('benchmark', 'benchmark.json')]:
+                                ('stress', 'evaluation.json'), ('benchmark', 'benchmark.json'), ('benchmark-garch', 'benchmark.json')]:
             path = self.root / 'artifacts' / split / filename
             path.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / 'artifacts' / split / filename, path)
@@ -39,7 +39,7 @@ class EvidenceVerificationTests(unittest.TestCase):
 
     def test_current_frozen_evidence_verifies(self):
         result = VERIFY.verify_evidence(self.root)
-        self.assertEqual(result['evidence_files'], 4)
+        self.assertEqual(result['evidence_files'], 5)
         self.assertEqual(len(result['source_sha256']), 64)
         self.assertGreater(result['report_words'], 0)
         self.assertLessEqual(result['report_words'], 800)
@@ -84,7 +84,7 @@ class EvidenceVerificationTests(unittest.TestCase):
             VERIFY.verify_evidence(self.root)
 
     def test_missing_replay_rows_are_rejected(self):
-        for index in range(4):
+        for index in range(len(self.evidence_paths)):
             path = self.evidence_paths[index]
             original = path.read_text()
             self.update_evidence(index, lambda data: data.__setitem__('workloads' if 'workloads' in data else 'results', []))

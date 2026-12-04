@@ -1,7 +1,7 @@
 # Problem 3 — Adversarial Market-Making Agent
 
 Candidate: Vivek Vattem · Roll number: 23BCE0941
-Institution: VIT Vellore · Repository: [REVIEWER-ACCESSIBLE URL]
+Institution: VIT Vellore · Repository: https://github.com/vivekvattem/yubi-challenge-market-maker
 Submitted SHA: authoritative full frozen SHA in the coordinator message; this tracked report cannot embed its own containing commit hash. Official PDF/template was unavailable; section order follows the supplied instructions and needs verification.
 
 ## 1. Problem Definition
@@ -10,7 +10,7 @@ Quote both sides of a synthetic market while controlling inventory, stale exposu
 
 ## 2. Solution Approach with usecase
 
-Replay identical feeds through fixed-spread, inventory-skew and inventory-plus-toxicity policies. The use case is reproducible adversarial strategy comparison. Inventory shifts reservation price; rolling absolute mid changes and directional trade-volume imbalance widen exposed quotes and reduce size. Features use only observations already processed. Hand-selected defaults are frozen; development seeds 1–2, held-out seeds 100–107 and independent stress seeds 200–203 remain separate. No model training or runtime LLM is involved.
+Replay identical feeds through fixed-spread, inventory-skew, toxicity and experimental GJR-GARCH policies. The use case is reproducible adversarial strategy comparison. Inventory shifts reservation price; rolling absolute mid changes and directional trade-volume imbalance widen exposed quotes and reduce size. Features use only observations already processed. Hand-selected defaults are frozen; development seeds 1–2, held-out seeds 100–107 and independent stress seeds 200–203 remain separate. GJR adapts earlier VCFA/Veyra variance recursion with fixed tick-scale coefficients, causal warmup and gap resets; no per-event fitting or runtime LLM is involved.
 
 ## 3. User Interface Design wherever applicable
 
@@ -22,18 +22,18 @@ A local adapter feeds a deterministic heap ordered by timestamp, external-before
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Forty-six tests pass through unittest and pytest. Coverage includes duplicate fills, overfills, cash/position conservation, partial cancellation fills, cancel-before-ack, same-time races, worst-case pending exposure, no crossed pending replacements, stale/gap recovery, bursts, malformed inputs, deterministic replay and future-perturbation causality. Cancellation retains exposure through acknowledgment. Invalid input batches fail transactionally. Timers are required during silent feeds. Final inventory is marked without forced liquidation.
+Fifty-eight tests pass through unittest and pytest. Coverage includes duplicate fills, overfills, cash/position conservation, partial cancellation fills, cancel-before-ack, same-time races, worst-case pending exposure, no crossed pending replacements, stale/gap recovery, bursts, malformed inputs, deterministic replay and future-perturbation causality. Cancellation retains exposure through acknowledgment. Invalid input batches fail transactionally. Timers are required during silent feeds. Final inventory is marked without forced liquidation.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-There are 144 held-out and 72 independent stress replays, with zero detected invariant breaches. Toxicity-minus-inventory mean P&L in ticks: normal −21.476, informed +39.859, sweep −12.492, wide +66.946, stale −20.422, race −1.700. Five of six exploratory paired 95% intervals cross zero; stale is [−39.061, −1.783]. Fixed spread has higher mean P&L in all scenarios. Toxicity sacrifices mean filled lots versus inventory in every scenario. Per-side quantity-weighted 5/20-unit signed markouts, censored tails, drawdown, fees and peak inventory are in artifacts.
+There are 192 evaluation and 96 stress replays, with zero detected invariant breaches. Toxicity-minus-inventory mean P&L in ticks: normal −21.476, informed +39.859, sweep −12.492, wide +66.946, stale −20.422, race −1.700. Five of six exploratory paired 95% intervals cross zero; stale is [−39.061, −1.783]. Fixed spread has higher mean P&L in all scenarios. Toxicity sacrifices mean filled lots versus inventory in every scenario. GJR-minus-toxicity is −0.528 ticks in informed flow (95% interval [−16.923, 15.868]); other scenarios have identical economics. Reused evaluation seeds make this exploratory; no GARCH advantage is established. Per-side quantity-weighted 5/20-unit signed markouts, censored tails, drawdown, fees and peak inventory are in artifacts.
 
-On macOS arm64/Python 3.14.6, informed/toxicity seed701 replay measures 900 external events in 0.119s, and 9,000 in 10.866s. All-event p50/p95/p99: 61/160/211µs and 523/1491/2331µs respectively. Timing includes invariant checks; exact workload/scope and source/config hashes are recorded.
+On macOS arm64/Python 3.14.6, informed/toxicity seed701 replay measures 900 external events in 0.123s, and 9,000 in 14.521s. All-event p50/p95/p99: 63/163/210µs and 602/2388/4954µs respectively. Timing includes invariant checks; exact workload/scope and source/config hashes are recorded.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-The measured 10× bottleneck is `assert_invariants`: historical order/fill scans, 5.147s own profile time. Proposed remediation is active-order indexing plus incremental reconciliation, retaining full audits in tests/periodic checks. The 10× workload takes roughly 92× wall time. Queue assumptions, simple flow/jumps, absent impact and coarse feature proxies limit conclusions. Docker digest is verified; daemon unavailable, so cold container build is unverified. Reviewer access, identity, official rules and deadline remain pending.
+The measured 10× bottleneck is `assert_invariants`: historical order/fill scans, 5.212s own profile time. Proposed remediation is active-order indexing plus incremental reconciliation, retaining full audits in tests/periodic checks. The 10× workload takes roughly 118× wall time. Queue assumptions, simple flow/jumps, absent impact and coarse feature proxies limit conclusions. Docker digest is verified; daemon unavailable, so local cold build is unverified; GitHub Actions reports remote checks. Public repository access is confirmed; official rules, deadline and coordinator remain pending.
 
 ## 8. AI Assistance Audit Log
 
-Codex (GPT-6 system identity) implemented and integrated; requested inherited-model agents supplied tests, benchmarks and read-only review. Tools included terminal/Python/Make/pytest/Git/Docker and patching. A real AI defect committed deduplication IDs before full batch validation, silently dropping valid retries. It was reproduced, corrected with transactional staging, and regression-tested. `docs/AI_AUDIT.md` records evidence and additional acknowledgment/clock fixes. No public push, access grant or submission occurred.
+Codex (GPT-6 system identity) implemented and integrated; requested inherited-model agents supplied tests, benchmarks and read-only review. Tools included terminal/Python/Make/pytest/Git/Docker and patching. A real AI defect committed deduplication IDs before full batch validation, silently dropping valid retries. It was reproduced, corrected with transactional staging, and regression-tested. `docs/AI_AUDIT.md` records evidence and additional acknowledgment/clock fixes. Repository push is authorized; no access grant or coordinator submission occurred.
