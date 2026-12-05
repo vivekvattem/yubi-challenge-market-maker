@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dashboard QA</title><style>body{margin:0}iframe{display:block;width:390px;height:1600px;border:0}pre{white-space:pre-wrap}</style></head><body><iframe id="site" src="../index.html"></iframe><pre id="result">RUNNING</pre><script>
+(async()=>{
+ const report={checks:[],errors:[]};window.addEventListener('error',e=>report.errors.push(e.message));
+ const frame=document.getElementById('site');const requestedWidth=Number(new URLSearchParams(location.search).get('width'))||390;frame.style.width=requestedWidth+'px';
+ const wait=async(fn,msg)=>{for(let i=0;i<120;i++){if(fn())return;await new Promise(r=>setTimeout(r,50));}throw new Error('Timeout: '+msg);};
+ const check=(ok,label)=>{if(!ok)throw new Error(label);report.checks.push(label);};
+ try{
+  await wait(()=>frame.contentDocument?.getElementById('dashboard')&&!frame.contentDocument.getElementById('dashboard').hidden,'initial data');
+  const d=frame.contentDocument,w=frame.contentWindow,get=id=>d.getElementById(id);w.addEventListener('error',e=>report.errors.push(e.message));w.addEventListener('unhandledrejection',e=>report.errors.push(String(e.reason)));
+  const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2);
+  report.viewport={outerWidth:window.innerWidth,iframeWidth:w.innerWidth,docWidth:d.documentElement.scrollWidth};
+  check(d.documentElement.scrollWidth<=w.innerWidth,'Page fits '+requestedWidth+'px without horizontal overflow');
+  check(d.querySelectorAll('#comparison-rows tr').length===4,'Four policy rows rendered');
+  check(d.querySelectorAll('#evidence-rows tr').length===6,'Six evaluation rows rendered');
+  const manifest=await fetch('../data/manifest.json').then(r=>r.json());
+  for(const scenario of manifest.scenarios){
+   get('scenario').value=scenario.id;get('scenario').dispatchEvent(new w.Event('change',{bubbles:true}));
+   await wait(()=>!get('dashboard').hidden&&get('loading').hidden,'scenario '+scenario.id);
+   const data=await fetch('../data/'+scenario.file).then(r=>r.json());
+   for(const policy of manifest.policies){
+    d.querySelector('#policy-switch button[data-policy="'+policy.id+'"]').click();
+    const f=data.strategies[policy.id].frames.at(-1);
+    check(get('pnl-value').textContent===signed(f.pnl),scenario.id+'/'+policy.id+' final P&L matches export');
+    check(get('fills-value').textContent===String(f.fillCount),scenario.id+'/'+policy.id+' fill count matches export');
+    check(get('inventory-value').textContent===(f.pos>0?'+':'')+f.pos+' lots',scenario.id+'/'+policy.id+' inventory matches export');
+   }
+   get('scrub').value='0';get('scrub').dispatchEvent(new w.Event('input',{bubbles:true}));
+   check(get('event-count').textContent.startsWith('1 /'),'Scrub to first event '+scenario.id);
+   check(get('prev').disabled,'Previous disabled at start '+scenario.id);
+   get('next').click();check(get('event-count').textContent.startsWith('2 /'),'Step advances '+scenario.id);
+   const fillIndex=data.strategies.gjr_garch.frames.findIndex(f=>f.newFills.length);
+   if(fillIndex>=0){get('scrub').value=String(fillIndex);get('scrub').dispatchEvent(new w.Event('input',{bubbles:true}));check(!get('fill-event').hidden,'Fill details visible '+scenario.id);}
+  }
+  get('scenario').value='normal';get('scenario').dispatchEvent(new w.Event('change',{bubbles:true}));await wait(()=>!get('dashboard').hidden,'reloadnormal');
+  get('speed').value='4';get('play').click();await new Promise(r=>setTimeout(r,500));
+  check(Number(get('scrub').value)>0,'Playback advances recorded frames');get('play').click();
+  const paused=get('scrub').value;await new Promise(r=>setTimeout(r,250));check(get('scrub').value===paused,'Pause stops playback');
+  for(let i=0;i<5;i++){get('play').click();get('play').click();}const rapid=get('scrub').value;await new Promise(r=>setTimeout(r,250));check(get('scrub').value===rapid,'Rapid pause/play leaves no duplicate playback loop');
+  const noNames=[...d.querySelectorAll('.sidebar nav a')].filter(a=>!a.getAttribute('aria-label'));check(noNames.length===0,'Collapsed navigation has accessible names');
+  check(report.errors.length===0,'No runtime errors or unhandled rejections');report.status='PASS';
+ }catch(e){report.status='FAIL';report.error=e.stack;}
+ document.getElementById('result').textContent=JSON.stringify(report,null,2);document.title='QA '+report.status;
+})();
+</script></body></html>

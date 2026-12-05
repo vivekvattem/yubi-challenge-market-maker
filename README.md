@@ -98,3 +98,9 @@ The base image is digest-pinned. The container runs the test suite and sample. P
 Run `make verify` with Git, Make, Python, and a clean working tree. It checks five evidence fingerprints and the report format, clones the exact commit, times `make run`, and checks that the clone stays clean. It writes the verification JSON, run log, source archive, and coordinator draft under `artifacts/local-verification/`.
 
 [Submission report](SUBMISSION.md) · [AI assistance audit](docs/AI_AUDIT.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+
+## Strategy dashboard
+
+The optional [dashboard](dashboard/README.md) shows recorded engine replays for four policies across six synthetic scenarios. Inspect quotes, fills, inventory and net P&L using playback controls, then compare the separate eight-seed evaluation. It uses committed data and has no live exchange connection.
+
+Preview with `python3 -m http.server 4173 --directory dashboard`, then open http://localhost:4173. See the dashboard README for Vercel settings and [verification notes](dashboard/QA.md). The dashboard is developed on `feature/strategy-dashboard`; it does not alter the frozen submission.
