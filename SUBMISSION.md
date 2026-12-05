@@ -7,7 +7,7 @@ Institution & Roll Identifier: VIT Vellore | 23BCE0941
 
 GitHub Repository Link: https://github.com/vivekvattem/yubi-challenge-market-maker
 
-Target Commit Hash: 88fcff7421da062d6a0815430f260250f2f5fb69
+Target Commit Hash: 944286b0deacc8e4fd6160163308b6149837a9f4
 
 The target identifies the tested implementation. This report-only update has a different containing commit, recorded in the handoff; coordinator acceptance of that code/report-SHA convention remains pending.
 
