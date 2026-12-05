@@ -1,0 +1,10 @@
+{
+  "code_commit": "028c3349ea95d5affc8a0e00a6df71778684a7f5",
+  "source_hash_matches_committed_files": true,
+  "final_and_initial_source_hashes_identical": true,
+  "six_pairs_exact_parity": true,
+  "medians_and_ratios_recomputed": true,
+  "no_strategy_profitability_improvement_claimed": true,
+  "historical_audit_cadence_changed": 1024,
+  "completion_audit_in_wall_not_event_quantiles": true
+}

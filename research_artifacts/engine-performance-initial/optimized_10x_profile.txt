@@ -1,0 +1,48 @@
+         1305539 function calls in 0.535 seconds
+
+   Ordered by: internal time
+   List reduced from 49 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     9000    0.113    0.000    0.332    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:83(_decide)
+        1    0.044    0.044    0.535    0.535 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:116(run)
+    16380    0.042    0.000    0.085    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:123(assert_invariants)
+   188410    0.039    0.000    0.055    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:89(<genexpr>)
+    27076    0.035    0.000    0.091    0.000 {built-in method builtins.sum}
+   355791    0.033    0.000    0.033    0.000 {built-in method builtins.abs}
+     9000    0.025    0.000    0.036    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/strategy.py:15(quotes)
+    29215    0.019    0.000    0.024    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:54(_sync_terminals)
+     3787    0.017    0.000    0.031    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:65(submit)
+   100162    0.016    0.000    0.016    0.000 {method 'append' of 'list' objects}
+     9000    0.014    0.000    0.023    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/model.py:18(validate)
+    16380    0.013    0.000    0.013    0.000 {built-in method _heapq.heappop}
+     9000    0.012    0.000    0.012    0.000 <string>:2(__init__)
+    72000    0.010    0.000    0.010    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/model.py:19(<genexpr>)
+     9000    0.009    0.000    0.023    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:105(_external)
+    54598    0.009    0.000    0.009    0.000 {built-in method builtins.min}
+    38927    0.009    0.000    0.009    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:99(<genexpr>)
+    45611    0.008    0.000    0.008    0.000 {method 'items' of 'dict' objects}
+    45540    0.007    0.000    0.007    0.000 {built-in method builtins.len}
+    41213    0.007    0.000    0.007    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:102(<genexpr>)
+    33851    0.006    0.000    0.006    0.000 {method 'values' of 'dict' objects}
+    32760    0.006    0.000    0.006    0.000 {built-in method time.perf_counter_ns}
+       16    0.005    0.000    0.011    0.001 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:33(assert_invariants)
+    16380    0.005    0.000    0.005    0.000 {built-in method _heapq.heappush}
+    27608    0.005    0.000    0.005    0.000 {built-in method builtins.max}
+    32261    0.003    0.000    0.003    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:41(<genexpr>)
+     6000    0.003    0.000    0.004    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:91(_external)
+    15148    0.003    0.000    0.003    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:66(<genexpr>)
+     7380    0.003    0.000    0.007    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:45(_schedule)
+     3000    0.003    0.000    0.004    0.000 {built-in method builtins.sorted}
+     6808    0.002    0.000    0.006    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:49(cancel)
+       16    0.002    0.000    0.014    0.001 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:146(audit_full)
+      560    0.001    0.000    0.002    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/model.py:79(apply)
+     6433    0.001    0.000    0.001    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:72(<genexpr>)
+     6000    0.001    0.000    0.001    0.000 {method 'append' of 'collections.deque' objects}
+     4365    0.001    0.000    0.001    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:110(<genexpr>)
+     9592    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+      560    0.001    0.000    0.004    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/scripts/optimized_engine.py:22(apply)
+     4700    0.001    0.000    0.001    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:43(<genexpr>)
+     4700    0.000    0.000    0.000    0.000 /Users/vivekvattem/Desktop/yubi/artifacts/local-verification/engine-performance-worktree/src/yubi_mm/engine.py:42(<genexpr>)
+
+

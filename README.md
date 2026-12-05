@@ -98,3 +98,7 @@ The base image is digest-pinned. The container runs the test suite and sample. P
 Run `make verify` with Git, Make, Python, and a clean working tree. It checks five evidence fingerprints and the report format, clones the exact commit, times `make run`, and checks that the clone stays clean. It writes the verification JSON, run log, source archive, and coordinator draft under `artifacts/local-verification/`.
 
 [Submission report](SUBMISSION.md) · [AI assistance audit](docs/AI_AUDIT.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+
+## Experimental engine performance
+
+On the `research/engine-performance` branch, `make run-optimized` runs the test suite and the sample through an indexed engine with per-event current-state checks, periodic full historical audits and a completion audit. Baseline strategies and the package CLI remain unchanged. [Measured parity, speed and audit trade-offs](docs/ENGINE_PERFORMANCE.md) document this optional implementation; it is not a new profitability result.
