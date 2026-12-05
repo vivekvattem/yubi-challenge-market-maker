@@ -1,5 +1,9 @@
 # AI assistance audit
 
+## Separate dashboard continuation — December 5, 2026
+
+Codex added a static recorded-replay dashboard on `feature/strategy-dashboard` using the official Impeccable skill 4.13.1 for frontend refinement. Actual frontend defects, corrections and verification are recorded in [dashboard QA](../dashboard/QA.md). The dashboard exporter uses the existing engine; this continuation changes no strategy source, configuration, official benchmark artifacts or submission report. Vercel deployment remains with the user.
+
 ## Actual assistance
 
 On the client date December 4, 2026, the primary Codex session (system identity: GPT-6; no more specific model identifier exposed) designed and implemented the project. Three inherited-model Codex subagents were explicitly requested by the user and delegated after interfaces were fixed: `tests` owns tests, `benchmarks` owns offline evaluation/profiling, and `review` performs read-only review. No smaller model override was used. Record the actual session date, not the host clock, when reconciling logs.

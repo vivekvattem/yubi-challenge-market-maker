@@ -99,6 +99,12 @@ Run `make verify` with Git, Make, Python, and a clean working tree. It checks fi
 
 [Submission report](SUBMISSION.md) · [AI assistance audit](docs/AI_AUDIT.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
 
+## Strategy dashboard
+
+The optional [dashboard](dashboard/README.md) shows recorded engine replays for four policies across six synthetic scenarios. Inspect quotes, fills, inventory and net P&L using playback controls, then compare the separate eight-seed evaluation. It uses committed data and has no live exchange connection.
+
+Preview with `python3 -m http.server 4173 --directory dashboard`, then open http://localhost:4173. See the dashboard README for Vercel settings and [verification notes](dashboard/QA.md). The dashboard is developed on `feature/strategy-dashboard`; it does not alter the frozen submission.
+
 ## Experimental engine performance
 
 On the `research/engine-performance` branch, `make run-optimized` runs the test suite and the sample through an indexed engine with per-event current-state checks, periodic full historical audits and a completion audit. Baseline strategies and the package CLI remain unchanged. [Measured parity, speed and audit trade-offs](docs/ENGINE_PERFORMANCE.md) document this optional implementation; it is not a new profitability result.
