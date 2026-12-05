@@ -20,3 +20,8 @@ sample:
 .PHONY: verify
 verify:
 	$(PYTHON) scripts/verify.py
+
+.PHONY: run-optimized
+run-optimized:
+	$(PYTHON) -m unittest discover -s tests -q
+	$(PYTHON) scripts/run_optimized.py --input data/sample/sample.jsonl

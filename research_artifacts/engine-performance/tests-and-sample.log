@@ -1,0 +1,62 @@
+python3 -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 94 tests in 4.613s
+
+OK
+python3 scripts/run_optimized.py --input data/sample/sample.jsonl
+{
+  "engine": "optimized_research",
+  "audit_interval": 1024,
+  "full_historical_audits": 1,
+  "metrics": {
+    "net_pnl_ticks": 24.4992,
+    "worst_drawdown_ticks": 28.3006,
+    "peak_inventory_lots": 6,
+    "final_inventory_lots": -1,
+    "risk_breaches": 0,
+    "fills": 25,
+    "filled_qty": 65,
+    "submitted_qty": 371,
+    "fill_rate": 0.1752021563342318,
+    "fees_ticks": 6.5008,
+    "suppressed_decisions": 0,
+    "decisions": 300,
+    "markouts": {
+      "buy_5": {
+        "mean_ticks": -0.15625,
+        "observed_qty": 32,
+        "censored_qty": 0
+      },
+      "buy_20": {
+        "mean_ticks": -0.8666666666666667,
+        "observed_qty": 30,
+        "censored_qty": 2
+      },
+      "sell_5": {
+        "mean_ticks": 1.6333333333333333,
+        "observed_qty": 30,
+        "censored_qty": 3
+      },
+      "sell_20": {
+        "mean_ticks": 1.8666666666666667,
+        "observed_qty": 30,
+        "censored_qty": 3
+      }
+    },
+    "by_side": {
+      "buy": {
+        "fills": 13,
+        "filled_qty": 32
+      },
+      "sell": {
+        "fills": 12,
+        "filled_qty": 33
+      }
+    },
+    "processed_events": 551,
+    "latency_p50_ns": 11208.0,
+    "latency_p95_ns": 19520.5,
+    "latency_p99_ns": 26917.0,
+    "processing_events_per_second": 81373.85052051942
+  }
+}
