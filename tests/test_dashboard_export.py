@@ -2,8 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.export_dashboard_data import export
 from yubi_mm.engine import Engine
@@ -58,7 +60,8 @@ class DashboardExportTests(unittest.TestCase):
         self.assertEqual(first_files, second_files)
         self.assertEqual(len(first_files), len(SCENARIOS) + 1)
         self.assertEqual(self.manifest['sourceSha256'], _source_digest())
-        self.assertRegex(self.manifest['sourceCommit'], r'^[0-9a-f]{40}$')
+        if self.manifest['sourceCommit'] is not None:
+            self.assertRegex(self.manifest['sourceCommit'], r'^[0-9a-f]{40}$')
         for scenario in self.manifest['scenarios']:
             self.assertEqual(scenario['sha256'], hashlib.sha256((self.first / scenario['file']).read_bytes()).hexdigest())
         self.assertEqual(json.loads((self.first / 'manifest.json').read_text()), self.manifest)
@@ -98,6 +101,38 @@ class DashboardExportTests(unittest.TestCase):
             for policy in POLICIES:
                 with self.subTest(scenario=scenario, policy=policy):
                     self.assertEqual(prefix['strategies'][policy]['frames'], longer['strategies'][policy]['frames'][:count])
+
+
+    def assert_gitless_export_retains_evidence(self, failure, directory):
+        destination = self.root / directory
+        with patch('scripts.export_dashboard_data.subprocess.run', side_effect=failure) as git_run:
+            manifest = export(destination, seed=701, steps=4)
+        git_run.assert_called_once()
+        self.assertIsNone(manifest['sourceCommit'])
+        self.assertEqual(manifest['sourceSha256'], _source_digest())
+        self.assertRegex(manifest['exporterSha256'], r'^[0-9a-f]{64}$')
+        self.assertRegex(manifest['evaluation']['artifactSha256'], r'^[0-9a-f]{64}$')
+        self.assertEqual(json.loads((destination / 'manifest.json').read_text())['sourceCommit'], None)
+        config = Config(**manifest['config'])
+        self.assertEqual(len(manifest['scenarios']), len(SCENARIOS))
+        for scenario in manifest['scenarios']:
+            content = (destination / scenario['file']).read_bytes()
+            self.assertEqual(scenario['sha256'], hashlib.sha256(content).hexdigest())
+            payload = json.loads(content)
+            self.assertEqual(len(payload['events']), 12)
+            feed = generate(701, scenario['id'], 4)
+            for policy in POLICIES:
+                oracle = Engine(policy, config).run(feed)
+                expected = {key: value for key, value in metrics(oracle).items() if key not in TIMING_FIELDS}
+                self.assertEqual(payload['strategies'][policy]['final'], expected)
+                self.assertEqual(len(payload['strategies'][policy]['frames']), 12)
+
+    def test_missing_git_executable_keeps_hashes_and_replay_parity(self):
+        self.assert_gitless_export_retains_evidence(FileNotFoundError('git executable is absent'), 'no-git')
+
+    def test_non_checkout_keeps_hashes_and_replay_parity(self):
+        failure = subprocess.CalledProcessError(128, ['git', 'rev-parse', 'HEAD'], stderr='not a git repository')
+        self.assert_gitless_export_retains_evidence(failure, 'no-checkout')
 
 
 if __name__ == '__main__':

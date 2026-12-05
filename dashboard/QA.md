@@ -4,7 +4,7 @@ Verified locally on the client date December 5, 2026. The dashboard is a separat
 
 ## Automated checks
 
-- Python unittest: 79 tests passed, including three exporter regressions for byte reproducibility, independent engine parity across all 24 scenario/policy traces, and unchanged earlier decisions when the future feed is extended.
+- Python unittest: 81 tests passed, including five exporter regressions for byte reproducibility, independent engine parity across all 24 scenario/policy traces, unchanged earlier decisions when the future feed is extended, and operation without Git or checkout metadata.
 - Node's native test runner: five tests passed for signed metrics, replay bounds, shared chart scales, finite domains and missing observations. No npm dependencies are needed.
 - Real Chrome browser: 104 interaction checks passed at each iframe viewport of 320, 390, 768 and 1440 pixels. Checks cover all six scenarios and four policies, displayed P&L/fills/inventory parity, scrubbing, stepping, fill details, playback, pause, rapid play/pause, navigation names, runtime errors and page overflow. The exact viewport is set by the test iframe; the macOS headless outer window has a 500-pixel minimum.
 
@@ -21,3 +21,7 @@ One manual `impeccable detect` pass found low-contrast loading text and observed
 Codex assisted with the exporter, interface and tests. Review found that collapsed navigation lost accessible link names and rapid pause/play could leave duplicate scheduled animation loops. Explicit navigation labels and a single cancelable event timer corrected these defects. Playback was also changed from animation-frame polling to a discrete timer after the headless interaction check did not advance reliably. Browser regressions now exercise playback, pause, rapid toggling and collapsed link names. No trading-engine behavior was changed.
 
 Vercel deployment has not been performed by this work. The configuration serves committed static assets with no framework, install command, build step, runtime API or environment secrets. The user must select this branch and the `dashboard` root when importing the repository.
+
+The first remote container check exposed another actual AI-assisted bug: the exporter unconditionally invoked Git for provenance, but the pinned slim Python image contains no Git. The exporter now records `sourceCommit: null` when Git or checkout metadata is unavailable, retaining all source/exporter/feed fingerprints and engine-parity checks. No extra container packages or test skips were added. Regression tests exercise both missing Git and missing checkout metadata.
+
+After that fix, a local no-cache build on Docker Desktop 28.4.0 (Linux/aarch64) took 12.93 seconds, and `docker run --rm yubi-mm:dashboard-verify` took 4.67 seconds, both exit 0. The container passed all 81 tests, then the original sample produced net P&L 24.4992 ticks, 25 fills and zero risk breaches. These are sample results, distinct from the dashboard's seed-701 recorded replay.

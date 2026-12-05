@@ -30,6 +30,15 @@ def no_timing(engine):
     return {key:value for key,value in metrics(engine).items() if key not in TIMING_FIELDS}
 
 
+def source_commit():
+    """Git is optional in source archives/containers; never invent a commit ID."""
+    try:
+        return subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,
+                              text=True,check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 class TraceEngine(Engine):
     """Observe the core's external-decision boundary without changing its behavior."""
     def __init__(self, policy, config):
@@ -83,11 +92,11 @@ def export(output,seed=701,steps=180):
     config=Config()
     core_hash=_source_digest()
     exporter_hash=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    source_commit=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True,check=True).stdout.strip()
+    commit=source_commit()
     evaluation_path=ROOT/'artifacts/heldout/evaluation.json'
     evaluation_bytes=evaluation_path.read_bytes()
     evaluation=json.loads(evaluation_bytes)
-    manifest={'schema':1,'sourceCommit':source_commit,'sourceSha256':core_hash,
+    manifest={'schema':1,'sourceCommit':commit,'sourceSha256':core_hash,
               'exporterSha256':exporter_hash,'seed':seed,'steps':steps,
               'units':{'price':'ticks','quantity':'lots','time':'synthetic units'},'config':asdict(config),
               'policies':[{'id':policy,'label':POLICY_LABELS[policy]} for policy in POLICIES],
