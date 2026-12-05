@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "final_runs": 2016,
+  "unique_seed_scenario_feeds": 224,
+  "common_feed_and_gate_signal_identity_verified_across_all_policies_and_profiles": true,
+  "all_36_seed_block_intervals_recomputed": true,
+  "markout_quantities_reconciled": true,
+  "development_and_final_algorithm_core_parameter_protocol_hashes_match": true,
+  "official_source_report_artifacts_unchanged": true
+}

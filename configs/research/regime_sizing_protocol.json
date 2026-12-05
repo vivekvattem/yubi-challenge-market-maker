@@ -1,0 +1,129 @@
+{
+  "question": "Can persistent adverse signed flow gate inventory size taper and improve synthetic net PnL?",
+  "status": "frozen",
+  "research_base": "origin/research/quote-sizing",
+  "frozen_submission_sha": "88fcff7421da062d6a0815430f260250f2f5fb69",
+  "steps": 300,
+  "development_seeds": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911
+  ],
+  "test_seeds": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210,
+    1211,
+    1212,
+    1213,
+    1214,
+    1215,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230,
+    1231
+  ],
+  "gate": {
+    "window": 20,
+    "minimum": 8,
+    "imbalance": 0.65,
+    "persistence": 0.8
+  },
+  "threshold_rationale": "Require at least8prints; volume imbalance.65 means>=82.5%volume in one direction; >=80%trade sign agreement rejects a single large print amid alternating flow. Twenty-print trailing window balances early onset against noise. Fixed a priori; no threshold search.",
+  "scenarios": [
+    "normal",
+    "informed",
+    "sweep",
+    "wide",
+    "stale",
+    "race",
+    "randomized_sweep"
+  ],
+  "profiles": {
+    "default": {
+      "fee_bps": 1,
+      "ack_latency": 2,
+      "cancel_latency": 3
+    },
+    "higher_fees": {
+      "fee_bps": 3,
+      "ack_latency": 2,
+      "cancel_latency": 3
+    },
+    "slower_acks": {
+      "fee_bps": 1,
+      "ack_latency": 4,
+      "cancel_latency": 6
+    }
+  },
+  "policies": [
+    "fixed",
+    "always",
+    "gated"
+  ],
+  "comparisons": [
+    "gated-minus-always",
+    "gated-minus-fixed",
+    "always-minus-fixed"
+  ],
+  "uncertainty": "Paired Student-t95%CI across independent seed blocks; df31for32testseeds. Aggregate each seed equally across scenarios/profiles, never treat profiles as independent. Per-cell intervals exploratory no multiplicity adjustment.",
+  "candidate_criteria": {
+    "beats_always": "Lower95%CI equal-weight per-seed aggregate gated-minus-always PnL >0 AND at least20/32 positive seed blocks",
+    "beats_fixed": "Lower95%CI aggregate gated-minus-fixed PnL >0 AND at least20/32 positive seed blocks",
+    "not_single_scenario": "Non-sweep aggregate (exclude sweep and randomized_sweep) lower95%CI againstfixed >0 AND each leave-one-scenario-out mean againstfixed >0",
+    "drawdown_protection": "For BOTH sweep and randomized_sweep, separately in EACH profile: fixed_mean_DD-always_mean_DD >0 AND fixed_mean_DD-gated_mean_DD >0 AND their ratio >=.25. Nonpositive baseline protection denominator fails this criterion.",
+    "safety": "No risk breaches; core and targeted tests pass"
+  },
+  "selection_rule": "All criteria required; otherwise retain fixed baseline and gate experimental. No tuning after finalseed results. No liveedge claim.",
+  "randomized_variant": {
+    "rng": "random.Random(seed XOR 0x5A17F10)",
+    "onset_step_uniform_inclusive": [
+      30,
+      80
+    ],
+    "duration_steps_uniform_inclusive": [
+      35,
+      90
+    ],
+    "direction": "independent equal-probability -1/+1",
+    "active_trade_qty_uniform_inclusive": [
+      10,
+      20
+    ],
+    "active_mid_drift": "direction * uniform choice(0,0,1) plus ordinary random walk",
+    "labels": "offline evaluator only; events have no regime labels"
+  },
+  "markout_horizons": [
+    5,
+    20
+  ]
+}
